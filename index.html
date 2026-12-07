@@ -455,7 +455,7 @@
               <li>Firebase কনসোলে যান: <a href="https://console.firebase.google.com" target="_blank" rel="noopener">console.firebase.google.com</a> → প্রজেক্ট <b>d-badminton-bd</b></li>
               <li>বাম পাশে <b>Build → Realtime Database → Rules</b> ট্যাবে যান।</li>
               <li>নিচের পুরো লেখাটা কপি করে ওখানকার পুরনো লেখা মুছে বসান, তারপর <b>Publish</b> চাপুন।</li>
-              <li>এই রুলসে: প্রত্যেক ইউজার শুধু নিজের ডেটা পড়তে/লিখতে পারবে, অ্যাডমিনরা সব দেখতে ও বদলাতে পারবে, লগইন ছাড়া কেউ কিছুই পারবে না। মূল অ্যাডমিন: <code>mamungamingbdteam@gmail.com</code></li>
+              <li>এই রুলসে: প্রত্যেক ইউজার শুধু নিজের প্রোফাইল (info/profile) পড়তে ও লিখতে পারবে — নিজের সাবস্ক্রিপশন বা ব্যান স্ট্যাটাস নিজে বদলাতে পারবে না, ওগুলো শুধু অ্যাডমিন লিখতে পারে। অ্যাডমিনরা সব দেখতে ও বদলাতে পারবে, লগইন ছাড়া কেউ কিছুই পারবে না। লগইন করা ইউজার কোড দিয়ে মাল্টিপ্লেয়ার রুমে (rooms) ঢুকে খেলতে পারবে। মূল অ্যাডমিন: <code>mamungamingbdteam@gmail.com</code></li>
               <li>Authentication → Settings → <b>Authorized domains</b>-এ এই প্যানেলের ডোমেইন আর গেমের ডোমেইন (<code>3d-badminton-bd.pages.dev</code>) যোগ করা আছে কিনা দেখুন — না থাকলে যোগ করুন, নাহলে Google লগইন কাজ করবে না।</li>
             </ol>
             <button type="button" class="btn primary" id="copyRulesBtn" style="margin-bottom:10px">রুলস কপি করুন</button>
@@ -1087,49 +1087,62 @@
       var RULES = {
         "rules": {
           "admins": {
-            ".read": "auth != null && (auth.token.email === 'mamungamingbdteam@gmail.com' || root.child('admins').child(auth.uid).val() === true)",
+            ".read": "auth != null && (auth.token.email == 'mamungamingbdteam@gmail.com' || root.child('admins').child(auth.uid).val() == true)",
             "$uid": {
-              ".write": "auth != null && (auth.token.email === 'mamungamingbdteam@gmail.com' || root.child('admins').child(auth.uid).val() === true || (auth.uid === $uid && root.child('adminEmails').child(" + "auth.token.email.replace('.', ',').replace('.', ',').replace('.', ',').replace('.', ',').replace('.', ',')" + ").exists()))"
+              ".write": "auth != null && (auth.token.email == 'mamungamingbdteam@gmail.com' || root.child('admins').child(auth.uid).val() == true || (auth.uid == $uid && root.child('adminEmails').child(" + "auth.token.email.replace('.', ',').replace('.', ',').replace('.', ',').replace('.', ',').replace('.', ',')" + ").exists()))"
             }
           },
           "adminEmails": {
-            ".read": "auth != null && (auth.token.email === 'mamungamingbdteam@gmail.com' || root.child('admins').child(auth.uid).val() === true || root.child('adminEmails').child(" + "auth.token.email.replace('.', ',').replace('.', ',').replace('.', ',').replace('.', ',').replace('.', ',')" + ").exists())",
+            ".read": "auth != null && (auth.token.email == 'mamungamingbdteam@gmail.com' || root.child('admins').child(auth.uid).val() == true || root.child('adminEmails').child(" + "auth.token.email.replace('.', ',').replace('.', ',').replace('.', ',').replace('.', ',').replace('.', ',')" + ").exists())",
             "$emailKey": {
-              ".write": "auth != null && (auth.token.email === 'mamungamingbdteam@gmail.com' || root.child('admins').child(auth.uid).val() === true)"
+              ".write": "auth != null && (auth.token.email == 'mamungamingbdteam@gmail.com' || root.child('admins').child(auth.uid).val() == true)"
             }
           },
           "users": {
-            ".read": "auth != null && (auth.token.email === 'mamungamingbdteam@gmail.com' || root.child('admins').child(auth.uid).val() === true)",
+            ".read": "auth != null && (auth.token.email == 'mamungamingbdteam@gmail.com' || root.child('admins').child(auth.uid).val() == true)",
             ".indexOn": ["email", "lastActive"],
             "$uid": {
-              ".read": "auth != null && auth.uid === $uid",
-              ".write": "auth != null && (auth.uid === $uid || auth.token.email === 'mamungamingbdteam@gmail.com' || root.child('admins').child(auth.uid).val() === true)"
+              ".read": "auth != null && auth.uid == $uid",
+              "info": {
+                ".write": "auth != null && auth.uid == $uid"
+              },
+              "profile": {
+                ".write": "auth != null && auth.uid == $uid"
+              },
+              "subscription": {
+                ".read": "auth != null && auth.uid == $uid",
+                ".write": "auth != null && (auth.token.email == 'mamungamingbdteam@gmail.com' || root.child('admins').child(auth.uid).val() == true)"
+              },
+              "banned": {
+                ".read": "auth != null && auth.uid == $uid",
+                ".write": "auth != null && (auth.token.email == 'mamungamingbdteam@gmail.com' || root.child('admins').child(auth.uid).val() == true)"
+              }
             }
           },
           "activity": {
-            ".read": "auth != null && (auth.token.email === 'mamungamingbdteam@gmail.com' || root.child('admins').child(auth.uid).val() === true)",
+            ".read": "auth != null && (auth.token.email == 'mamungamingbdteam@gmail.com' || root.child('admins').child(auth.uid).val() == true)",
             "$date": {
               "$uid": {
-                ".read": "auth != null && auth.uid === $uid",
-                ".write": "auth != null && auth.uid === $uid"
+                ".read": "auth != null && auth.uid == $uid",
+                ".write": "auth != null && auth.uid == $uid"
               }
             }
           },
           "bans": {
             "users": {
-              ".read": "auth != null && (auth.token.email === 'mamungamingbdteam@gmail.com' || root.child('admins').child(auth.uid).val() === true)",
-              ".write": "auth != null && (auth.token.email === 'mamungamingbdteam@gmail.com' || root.child('admins').child(auth.uid).val() === true)",
-              "$uid": { ".read": "auth != null && auth.uid === $uid" }
+              ".read": "auth != null && (auth.token.email == 'mamungamingbdteam@gmail.com' || root.child('admins').child(auth.uid).val() == true)",
+              ".write": "auth != null && (auth.token.email == 'mamungamingbdteam@gmail.com' || root.child('admins').child(auth.uid).val() == true)",
+              "$uid": { ".read": "auth != null && auth.uid == $uid" }
             },
             "devices": {
-              ".write": "auth != null && (auth.token.email === 'mamungamingbdteam@gmail.com' || root.child('admins').child(auth.uid).val() === true)",
+              ".write": "auth != null && (auth.token.email == 'mamungamingbdteam@gmail.com' || root.child('admins').child(auth.uid).val() == true)",
               "$deviceId": { ".read": "auth != null" }
             }
           },
           "subscriptions": {
-            ".read": "auth != null && (auth.token.email === 'mamungamingbdteam@gmail.com' || root.child('admins').child(auth.uid).val() === true)",
-            ".write": "auth != null && (auth.token.email === 'mamungamingbdteam@gmail.com' || root.child('admins').child(auth.uid).val() === true)",
-            "$uid": { ".read": "auth != null && auth.uid === $uid" }
+            ".read": "auth != null && (auth.token.email == 'mamungamingbdteam@gmail.com' || root.child('admins').child(auth.uid).val() == true)",
+            ".write": "auth != null && (auth.token.email == 'mamungamingbdteam@gmail.com' || root.child('admins').child(auth.uid).val() == true)",
+            "$uid": { ".read": "auth != null && auth.uid == $uid" }
           },
           "rooms": {
             ".read": "auth != null",
