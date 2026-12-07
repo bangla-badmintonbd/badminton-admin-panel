@@ -223,6 +223,9 @@
       .item-card{ background:var(--surface); border:1px solid var(--line); border-radius:var(--radius); box-shadow:var(--shadow); overflow:hidden; display:flex; flex-direction:column; }
       .item-card.off{ opacity:.55; }
       .item-swatch{ height:62px; position:relative; flex:none; }
+      .item-swatch.racket-swatch{ background:radial-gradient(120% 100% at 50% 20%, var(--surface2), var(--surface)); display:flex; align-items:center; justify-content:center; gap:10px; }
+      .item-swatch.racket-swatch svg{ height:56px; width:auto; flex:none; }
+      .item-swatch .shape-name{ font-size:.8rem; color:var(--muted); font-weight:600; }
       .item-swatch .tag{ position:absolute; top:8px; left:8px; background:rgba(0,0,0,.55); color:#fff; font-size:.72rem; font-weight:700; padding:1px 8px; border-radius:999px; }
       .item-body{ padding:12px 14px; display:flex; flex-direction:column; gap:7px; flex:1; }
       .item-body b{ font-size:1rem; line-height:1.3; }
@@ -561,11 +564,11 @@
               <label class="field">পাওয়ার (0–100)<input type="number" id="itPower" value="80" min="0" max="100" /></label>
               <label class="field">স্পিড (0–100)<input type="number" id="itSpeed" value="80" min="0" max="100" /></label>
               <label class="field">কন্ট্রোল (0–100)<input type="number" id="itControl" value="80" min="0" max="100" /></label>
-              <label class="field">ডিজাইন প্যাটার্ন<select id="itPattern"><option value="solid">একরঙা</option><option value="stripes">স্ট্রাইপ</option><option value="flame">আগুনের শিখা</option><option value="carbon">কার্বন</option><option value="neon">নিয়ন</option><option value="wave">ঢেউ</option><option value="galaxy">গ্যালাক্সি</option><option value="camo">ক্যামো</option></select></label>
+              <label class="field">ডিজাইন প্যাটার্ন<select id="itPattern"><option value="solid">একরঙা</option><option value="stripes">স্ট্রাইপ</option><option value="flame">আগুনের শিখা</option><option value="carbon">কার্বন</option><option value="neon">নিয়ন</option><option value="wave">ঢেউ</option><option value="galaxy">গ্যালাক্সি</option><option value="camo">ক্যামো</option><option value="dots">ডট</option><option value="check">চেক</option><option value="gradient">গ্র্যাডিয়েন্ট</option><option value="lightning">বিদ্যুৎ</option><option value="diamond">ডায়মন্ড</option></select></label>
               <label class="field">মূল রং<input type="color" id="itColorA" value="#0e7a4f" /></label>
               <label class="field">দ্বিতীয় রং<input type="color" id="itColorB" value="#ffd23e" /></label>
             </div>
-            <p style="color:var(--muted); font-size:.88rem; margin:0 0 12px">জার্সির ক্ষেত্রে পাওয়ার/স্পিড/কন্ট্রোল হলো বোনাস পয়েন্ট (যেমন ৫–১৫)। ফিল্ডের জন্য স্ট্যাট লাগে না — ০ রাখলেই হবে। দুইটা রং আর প্যাটার্ন মিলেই গেমে আইটেমের ডিজাইন তৈরি হবে, তাই প্রতিটা আইটেমের রং আলাদা রাখুন।</p>
+            <p style="color:var(--muted); font-size:.88rem; margin:0 0 12px">জার্সির ক্ষেত্রে পাওয়ার/স্পিড/কন্ট্রোল হলো বোনাস পয়েন্ট (যেমন ৫–১৫)। ফিল্ডের জন্য স্ট্যাট লাগে না — ০ রাখলেই হবে। দুইটা রং আর প্যাটার্ন মিলেই গেমে আইটেমের ডিজাইন তৈরি হবে, তাই প্রতিটা আইটেমের রং আলাদা রাখুন। র‍্যাকেটের ক্ষেত্রে প্যাটার্ন অনুযায়ী হেডের আকৃতিও বদলায় — কার্বন/চেক = আইসোমেট্রিক চ্যাপ্টা মাথা, ফ্লেম/বিদ্যুৎ = টিয়ারড্রপ লম্বা মাথা, গ্যালাক্সি/নিয়ন/ডায়মন্ড = কমপ্যাক্ট মোটা ফ্রেম, বাকিগুলো ওভাল — বাস্তবের দোকানের মতো প্রতিটা র‍্যাকেট দেখতে আলাদা হবে।</p>
             <h3 style="margin:0 0 6px; font-size:1rem">ডিজাইন প্রিসেট — এক চাপে রং-প্যাটার্ন বসান</h3>
             <div class="preset-row" id="presetRow"></div>
             <h3 style="margin:0 0 8px; font-size:1rem">লাইভ 3D প্রিভিউ — গেমে ঠিক এমনই দেখাবে</h3>
@@ -689,7 +692,7 @@
 
       /* ================= config ================= */
       var SUPER_ADMIN_EMAIL = "mamungamingbdteam@gmail.com";
-      var DEFAULT_DB_URL = "https://d-badminton-bd-default-rtdb.firebaseio.com";
+      var DEFAULT_DB_URL = "https://d-badminton-bd-default-rtdb.asia-southeast1.firebasedatabase.app";
       var firebaseConfig = {
         apiKey: "AIzaSyC0EGXeWXlbtAC69Ykl0UeWKVOi_BlhLWc",
         authDomain: "d-badminton-bd.firebaseapp.com",
@@ -788,6 +791,7 @@
         line.className = "conn-line " + (state || "");
         $("connText").textContent = text;
       }
+      var fbInitStarted = false;
       function bootFirebase(){
         $("defaultDbUrl").textContent = DEFAULT_DB_URL;
         $("dbUrlInput").value = firebaseConfig.databaseURL;
@@ -797,6 +801,31 @@
           setConn("bad", "Firebase লোড হয়নি — ইন্টারনেট সংযোগ চেক করে পেজটা আবার লোড করুন।");
           return;
         }
+        // Auto region detect: ডেটাবেস অন্য রিজিয়নে থাকলে Firebase REST নিজেই সঠিক URL (correctUrl) জানিয়ে দেয় —
+        // সেটা পেলে নিজে নিজেই ঠিক URL-এ চলে যাওয়া হয়, যাতে ভুল রিজিয়নের কারণে প্যানেল আর আটকে না থাকে।
+        var hasOverride = /db=/.test(window.location.hash || "");
+        if(!hasOverride && window.fetch){
+          setConn("", "ডেটাবেসের সঠিক রিজিয়ন যাচাই হচ্ছে…");
+          var done = false;
+          var proceed = function(){ if(!done){ done = true; initFirebase(); } };
+          fetch(firebaseConfig.databaseURL + "/.json?shallow=true").then(function(r){
+            return r.json().catch(function(){ return null; });
+          }).then(function(j){
+            if(j && j.correctUrl && j.correctUrl !== firebaseConfig.databaseURL){
+              firebaseConfig.databaseURL = j.correctUrl;
+              $("dbUrlInput").value = j.correctUrl;
+              $("currentDbUrl").textContent = j.correctUrl;
+            }
+            proceed();
+          }).catch(function(){ proceed(); });
+          setTimeout(proceed, 4500);
+          return;
+        }
+        initFirebase();
+      }
+      function initFirebase(){
+        if(fbInitStarted) return;
+        fbInitStarted = true;
         try{
           if(!firebase.apps.length) firebase.initializeApp(firebaseConfig);
           auth = firebase.auth();
@@ -1297,10 +1326,44 @@
 
       /* ================= shop ================= */
       var TYPE_LABEL = { racket:"র‍্যাকেট", jersey:"জার্সি", character:"ক্যারেক্টার", field:"ফিল্ড / কোর্ট" };
-      var PATTERN_LABEL = { solid:"একরঙা", stripes:"স্ট্রাইপ", flame:"আগুনের শিখা", carbon:"কার্বন", neon:"নিয়ন", wave:"ঢেউ", galaxy:"গ্যালাক্সি", camo:"ক্যামো" };
+      var PATTERN_LABEL = { solid:"একরঙা", stripes:"স্ট্রাইপ", flame:"আগুনের শিখা", carbon:"কার্বন", neon:"নিয়ন", wave:"ঢেউ", galaxy:"গ্যালাক্সি", camo:"ক্যামো", dots:"ডট", check:"চেক", gradient:"গ্র্যাডিয়েন্ট", lightning:"বিদ্যুৎ", diamond:"ডায়মন্ড" };
       function finalPrice(it){
         var p = Number(it.price) || 0, d = Math.min(90, Math.max(0, Number(it.discount) || 0));
         return Math.round(p * (1 - d / 100));
+      }
+      /* কার্ডের ছোট ছবিতেও প্রতিটা র‍্যাকেট আলাদা — হেডের শেপ, স্ট্রিংয়ের ঘনত্ব আর প্যাটার্নের ওভারলে
+         3D প্রিভিউর একই ভ্যারিয়েন্ট থেকে আসে, তাই কার্ড দেখেই ডিজাইন চেনা যাবে। */
+      function racketThumb(it){
+        var v = racketVariant(it);
+        var ca = /^#[0-9a-fA-F]{6}$/.test(it.colorA || "") ? it.colorA : "#0e7a4f";
+        var cb = /^#[0-9a-fA-F]{6}$/.test(it.colorB || "") ? it.colorB : "#ffd23e";
+        var rx = [21, 25, 18, 23][v], ry = [27, 24, 30, 23][v], cx = 30, cy = 32;
+        var gid = "rg" + pvHash((it.name || "") + (it.pattern || ""));
+        var p = it.pattern || "solid";
+        var overlay = "";
+        if(p === "stripes" || p === "check") overlay = '<path d="M' + (cx - rx) + ' ' + (cy + 8) + ' L' + (cx + rx) + ' ' + (cy - 12) + '" stroke="' + cb + '" stroke-width="5" opacity=".85"/>';
+        else if(p === "flame" || p === "lightning") overlay = '<path d="M' + cx + ' ' + (cy - ry + 4) + ' l-6 14 h5 l-7 16 15 -20 h-6 l6 -10 z" fill="' + cb + '" opacity=".9"/>';
+        else if(p === "dots" || p === "galaxy" || p === "diamond") overlay = '<circle cx="' + (cx - 9) + '" cy="' + (cy - 8) + '" r="2.6" fill="' + cb + '"/><circle cx="' + (cx + 8) + '" cy="' + (cy + 2) + '" r="2.2" fill="' + cb + '"/><circle cx="' + (cx - 3) + '" cy="' + (cy + 11) + '" r="2.4" fill="' + cb + '"/>';
+        else if(p === "neon" || p === "wave") overlay = '<path d="M' + (cx - rx + 3) + ' ' + cy + ' q ' + rx + ' -10 ' + (rx * 2 - 6) + ' 0" fill="none" stroke="' + cb + '" stroke-width="3.4"/>';
+        else if(p === "camo" || p === "carbon") overlay = '<ellipse cx="' + (cx - 8) + '" cy="' + (cy + 6) + '" rx="7" ry="4.6" fill="' + cb + '" opacity=".55"/><ellipse cx="' + (cx + 9) + '" cy="' + (cy - 9) + '" rx="6" ry="4" fill="' + cb + '" opacity=".55"/>';
+        else overlay = '<path d="M' + (cx - rx) + ' ' + (cy + ry - 9) + ' h ' + (rx * 2) + '" stroke="' + cb + '" stroke-width="4"/>';
+        var strings = "";
+        var step = [6, 5, 8, 5.5][v];
+        for(var gx = cx - rx + step; gx < cx + rx - 1; gx += step) strings += '<line x1="' + gx.toFixed(1) + '" y1="' + (cy - ry + 3) + '" x2="' + gx.toFixed(1) + '" y2="' + (cy + ry - 3) + '"/>';
+        for(var gy = cy - ry + step; gy < cy + ry - 1; gy += step) strings += '<line x1="' + (cx - rx + 3) + '" y1="' + gy.toFixed(1) + '" x2="' + (cx + rx - 3) + '" y2="' + gy.toFixed(1) + '"/>';
+        var gn = parseInt(cb.slice(1), 16);
+        var gripShade = "rgb(" + Math.round(((gn >> 16) & 255) * 0.45) + "," + Math.round(((gn >> 8) & 255) * 0.45) + "," + Math.round((gn & 255) * 0.45) + ")";
+        return '<svg viewBox="0 0 60 96" aria-hidden="true">'
+          + '<defs><linearGradient id="' + gid + '" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="' + ca + '"/><stop offset="1" stop-color="' + cb + '"/></linearGradient></defs>'
+          + '<g stroke="rgba(120,135,125,.55)" stroke-width=".7">' + strings + "</g>"
+          + '<ellipse cx="' + cx + '" cy="' + cy + '" rx="' + rx + '" ry="' + ry + '" fill="none" stroke="url(#' + gid + ')" stroke-width="' + [4, 4.6, 3.8, 5.6][v] + '"/>'
+          + overlay
+          + '<circle cx="' + cx + '" cy="' + cy + '" r="2.6" fill="' + cb + '"/>'
+          + '<path d="M26 ' + (cy + ry - 2) + ' L29 72 M34 ' + (cy + ry - 2) + ' L31 72" stroke="' + ca + '" stroke-width="2.6"/>'
+          + '<rect x="28.6" y="70" width="2.8" height="12" fill="' + ca + '"/>'
+          + '<rect x="26.8" y="81" width="6.4" height="12" rx="1.6" fill="' + gripShade + '"/>'
+          + '<rect x="26.8" y="81" width="6.4" height="2.6" fill="' + cb + '"/>'
+          + "</svg>";
       }
       function itemCard(id, it){
         var off = it.active === false;
@@ -1322,8 +1385,11 @@
         }
         var ca = /^#[0-9a-fA-F]{6}$/.test(it.colorA || "") ? it.colorA : "#0e7a4f";
         var cb = /^#[0-9a-fA-F]{6}$/.test(it.colorB || "") ? it.colorB : "#ffd23e";
+        var swatchHtml = it.type === "racket"
+          ? '<div class="item-swatch racket-swatch">' + racketThumb(it) + '<span class="shape-name">' + esc(VARIANT_LABEL[racketVariant(it)]) + '<br />' + esc(PATTERN_LABEL[it.pattern] || "একরঙা") + ' ডিজাইন</span><span class="tag">' + esc(PATTERN_LABEL[it.pattern] || "একরঙা") + "</span></div>"
+          : '<div class="item-swatch" style="background:linear-gradient(120deg,' + ca + ',' + cb + ')"><span class="tag">' + esc(PATTERN_LABEL[it.pattern] || "একরঙা") + "</span></div>";
         return '<div class="item-card' + (off ? " off" : "") + '">'
-          + '<div class="item-swatch" style="background:linear-gradient(120deg,' + ca + ',' + cb + ')"><span class="tag">' + esc(PATTERN_LABEL[it.pattern] || "একরঙা") + "</span></div>"
+          + swatchHtml
           + '<div class="item-body"><b>' + esc(it.name || "নাম নেই") + "</b>"
           + "<div>" + badges + "</div>"
           + '<div class="item-price num">' + priceHtml + "</div>"
@@ -1437,28 +1503,28 @@
         seedItem("racket","Ocean Wave",3600,20,true,true,"",84,90,86,"wave","#0288d1","#26c6da"),
         seedItem("racket","Royal Emerald",3700,0,true,true,"",86,84,88,"solid","#046a38","#7ac74f"),
         seedItem("racket","Volcano Red",4600,5,true,true,"",94,80,76,"flame","#b71c1c","#ff7043"),
-        seedItem("racket","Arctic Ice",3400,0,true,true,"",80,92,90,"solid","#b2ebf2","#0288d1"),
+        seedItem("racket","Arctic Ice",3400,0,true,true,"",80,92,90,"gradient","#b2ebf2","#0288d1"),
         seedItem("racket","Galaxy Star",5000,10,true,true,"",89,89,85,"galaxy","#1a237e","#7e57c2"),
-        seedItem("racket","Sakura Pink",3500,0,true,true,"",82,88,92,"stripes","#ec407a","#f8bbd0"),
+        seedItem("racket","Sakura Pink",3500,0,true,true,"",82,88,92,"dots","#ec407a","#f8bbd0"),
         // 20 premium rackets
         seedItem("racket","Aero Smash 99",3800,0,true,false,"",93,86,79,"carbon","#37474f","#ff5722"),
         seedItem("racket","Power Drive 7U",2600,10,true,false,"",88,78,74,"solid","#c62828","#212121"),
         seedItem("racket","Speed King 88",2900,0,true,false,"",78,94,82,"neon","#00897b","#aeea00"),
         seedItem("racket","Titan Force X",3400,0,true,false,"",91,80,77,"carbon","#263238","#90a4ae"),
-        seedItem("racket","Lightning Bolt Pro",3100,15,true,false,"",84,93,80,"stripes","#f9a825","#1565c0"),
+        seedItem("racket","Lightning Bolt Pro",3100,15,true,false,"",84,93,80,"lightning","#f9a825","#1565c0"),
         seedItem("racket","Falcon Strike",2400,0,true,false,"",85,87,81,"wave","#5d4037","#ffb74d"),
         seedItem("racket","Viper Venom",2700,0,true,false,"",87,85,83,"camo","#33691e","#9ccc65"),
         seedItem("racket","Thunder ZX",3000,5,true,false,"",90,84,75,"flame","#4527a0","#ffca28"),
         seedItem("racket","Blaze Runner",2100,0,true,false,"",83,89,79,"flame","#e65100","#ffcc80"),
         seedItem("racket","Storm Breaker",3300,0,true,false,"",89,86,84,"wave","#01579b","#4fc3f7"),
-        seedItem("racket","Eagle Eye Pro",2500,10,true,false,"",80,83,93,"solid","#4e342e","#d7ccc8"),
+        seedItem("racket","Eagle Eye Pro",2500,10,true,false,"",80,83,93,"check","#4e342e","#d7ccc8"),
         seedItem("racket","Cobra Fang",2800,0,true,false,"",88,88,76,"camo","#1b5e20","#c0ca33"),
         seedItem("racket","Meteor Rain",3600,0,true,false,"",92,90,78,"galaxy","#311b92","#b39ddb"),
         seedItem("racket","Iron Wall Defense",2300,0,true,false,"",76,74,94,"carbon","#455a64","#b0bec5"),
-        seedItem("racket","Swift Feather",1900,20,true,false,"",74,95,85,"solid","#00838f","#b2ebf2"),
+        seedItem("racket","Swift Feather",1900,20,true,false,"",74,95,85,"gradient","#00838f","#b2ebf2"),
         seedItem("racket","Turbo Jet 500",3200,0,true,false,"",86,92,77,"neon","#006064","#18ffff"),
         seedItem("racket","Phantom Ghost",3500,0,true,false,"",87,91,88,"galaxy","#212121","#9e9e9e"),
-        seedItem("racket","Rhino Charge",2200,0,true,false,"",91,76,73,"solid","#6d4c41","#a1887f"),
+        seedItem("racket","Rhino Charge",2200,0,true,false,"",91,76,73,"diamond","#6d4c41","#a1887f"),
         seedItem("racket","Zen Master",2600,0,true,false,"",81,81,95,"wave","#00695c","#a7ffeb"),
         seedItem("racket","Delta Wing",2000,10,true,false,"",82,87,82,"stripes","#283593","#9fa8da"),
         // 12 premium country jerseys (stats = bonus points)
@@ -1733,8 +1799,8 @@
       /* ================= diagnostics ================= */
       var DIAG = { ran:false, usersErr:null, shopErr:null, connected:null };
       var DB_CANDIDATES = [
-        "https://d-badminton-bd-default-rtdb.firebaseio.com",
         "https://d-badminton-bd-default-rtdb.asia-southeast1.firebasedatabase.app",
+        "https://d-badminton-bd-default-rtdb.firebaseio.com",
         "https://d-badminton-bd-default-rtdb.europe-west1.firebasedatabase.app"
       ];
       function diagErrText(e){
@@ -1753,7 +1819,7 @@
         rows.push(diagRow("লগইন", "ok", "অ্যাডমিন হিসেবে লগইন করা আছে: <b>" + esc(me.email || "") + "</b>", ""));
         rows.push(diagRow("URL", DIAG.connected === false ? "bad" : "ok",
           "ব্যবহৃত ডেটাবেস: <code>" + esc(firebaseConfig.databaseURL) + "</code>",
-          DIAG.connected === false ? "Firebase সার্ভারের সাথে সংযোগ পাওয়া যাচ্ছে না — ইন্টারনেট সংযোগ চেক করে পেজটা আবার লোড করুন।" : "Firebase-এর সাথে সংযোগ ঠিক আছে।"));
+          DIAG.connected === false ? "Firebase সার্ভারের সাথে সংযোগ পাওয়া যাচ্ছে না — ইন্টারনেট সংযোগ চেক করে পেজটা আবার লোড করুন। (এই প্রজেক্টের ডেটাবেস asia-southeast1 রিজিয়নে; প্যানেল লোডের সময় নিজে নিজেই সঠিক রিজিয়নের URL বেছে নেয়।)" : "Firebase-এর সাথে সংযোগ ঠিক আছে।"));
         if(!DIAG.ran){
           rows.push(diagRow("অপেক্ষা", "wait", "ডেটা পড়ার পরীক্ষা চলছে…", ""));
         } else if(DIAG.usersErr){
@@ -1769,11 +1835,17 @@
         }
         el.innerHTML = rows.join("");
       }
+      function withTimeout(p, ms, label){
+        return Promise.race([
+          p,
+          new Promise(function(_, rej){ setTimeout(function(){ rej(new Error(label + " — সময় শেষ (সংযোগ হচ্ছে না)। ডেটাবেস URL/রিজিয়ন ঠিক আছে কিনা দেখুন — প্যানেল এখন নিজে নিজে সঠিক রিজিয়ন খুঁজে নেয়, তবু সমস্যা থাকলে নিচের “সব রিজিয়নে ডেটা খুঁজুন” চাপুন।")); }, ms); })
+        ]);
+      }
       function runDiagnostics(){
         if(!db || !me) return;
         var jobs = [
-          db.ref("users").once("value").then(function(){ DIAG.usersErr = null; }).catch(function(e){ DIAG.usersErr = diagErrText(e); }),
-          db.ref("shop/items").once("value").then(function(){ DIAG.shopErr = null; }).catch(function(e){ DIAG.shopErr = diagErrText(e); })
+          withTimeout(db.ref("users").once("value"), 12000, "ইউজার ডেটা পড়া").then(function(){ DIAG.usersErr = null; }).catch(function(e){ DIAG.usersErr = diagErrText(e); }),
+          withTimeout(db.ref("shop/items").once("value"), 12000, "শপ ক্যাটালগ পড়া").then(function(){ DIAG.shopErr = null; }).catch(function(e){ DIAG.shopErr = diagErrText(e); })
         ];
         Promise.all(jobs).then(function(){ DIAG.ran = true; renderDiag(); });
       }
@@ -1887,6 +1959,36 @@
             g.ellipse((i * 53.7) % W, (i * 89.3) % H, 22 + (i % 4) * 9, 13 + (i % 3) * 7, i * 0.7, 0, 7);
             g.fill();
           }
+        } else if(p === "dots"){
+          g.fillStyle = cb;
+          for(y = 14; y < H; y += 34) for(x = 14 + ((y / 34 | 0) % 2) * 17; x < W; x += 34){
+            g.beginPath(); g.arc(x, y, 7, 0, 7); g.fill();
+          }
+        } else if(p === "check"){
+          var cs = 32;
+          for(y = 0; y < H / cs; y++) for(x = 0; x < W / cs; x++){
+            if((x + y) % 2){ g.fillStyle = cb; g.globalAlpha = 0.85; g.fillRect(x * cs, y * cs, cs, cs); g.globalAlpha = 1; }
+          }
+        } else if(p === "gradient"){
+          var lg = g.createLinearGradient(0, 0, W, H);
+          lg.addColorStop(0, ca); lg.addColorStop(1, cb);
+          g.fillStyle = lg; g.fillRect(0, 0, W, H);
+          g.fillStyle = "rgba(255,255,255,.35)"; g.fillRect(0, H * 0.46, W, 4);
+        } else if(p === "lightning"){
+          g.strokeStyle = cb; g.lineWidth = 9; g.lineJoin = "round"; g.shadowColor = cb; g.shadowBlur = 8;
+          for(i = 0; i < 3; i++){
+            var lx = W * (0.22 + i * 0.28);
+            g.beginPath();
+            g.moveTo(lx + 16, 6); g.lineTo(lx - 8, H * 0.42); g.lineTo(lx + 8, H * 0.42); g.lineTo(lx - 14, H - 6);
+            g.stroke();
+          }
+          g.shadowBlur = 0;
+        } else if(p === "diamond"){
+          g.fillStyle = cb;
+          for(y = 0; y < 4; y++) for(x = 0; x < 4; x++){
+            var dx = (x + 0.5) * W / 4 + (y % 2 ? W / 8 : 0), dy = (y + 0.5) * H / 4;
+            g.save(); g.translate(dx, dy); g.rotate(Math.PI / 4); g.fillRect(-11, -11, 22, 22); g.restore();
+          }
         } else { // solid — নিচে ব্যান্ড রং
           g.fillStyle = cb; g.fillRect(0, H * 0.78, W, H * 0.22);
           g.fillStyle = "rgba(255,255,255,.5)"; g.fillRect(0, H * 0.78, W, 3);
@@ -1894,17 +1996,34 @@
         var tex = new THREE.CanvasTexture(cv);
         return tex;
       }
-      function pvStringTexture(){
+      function pvStringTexture(step, tint){
         var cv = document.createElement("canvas"); cv.width = 256; cv.height = 256;
         var g = cv.getContext("2d");
         g.clearRect(0, 0, 256, 256);
-        g.strokeStyle = "rgba(255,255,255,.85)"; g.lineWidth = 1.4;
-        for(var i = 8; i < 256; i += 15){
+        g.strokeStyle = tint || "rgba(255,255,255,.85)"; g.lineWidth = 1.4;
+        var st = step || 15;
+        for(var i = 8; i < 256; i += st){
           g.beginPath(); g.moveTo(i, 0); g.lineTo(i, 256); g.stroke();
           g.beginPath(); g.moveTo(0, i); g.lineTo(256, i); g.stroke();
         }
         return new THREE.CanvasTexture(cv);
       }
+      function pvHash(s){
+        var h = 0; s = String(s || "");
+        for(var i = 0; i < s.length; i++){ h = ((h << 5) - h + s.charCodeAt(i)) | 0; }
+        return Math.abs(h);
+      }
+      /* বাস্তবের মতো: প্রতিটা ডিজাইনের র‍্যাকেটের আকৃতিই আলাদা — হেডের শেপ (ওভাল / আইসোমেট্রিক /
+         টিয়ারড্রপ / কমপ্যাক্ট মাসল), ফ্রেমের পুরুত্ব, স্ট্রিংয়ের ঘনত্ব, থ্রোটের ধরন (Y / T),
+         শ্যাফটের দৈর্ঘ্য আর গ্রিপের রং — প্যাটার্ন + স্ট্যাট + নাম মিলিয়ে ঠিক হয়। */
+      function racketVariant(it){
+        var p = it.pattern || "solid";
+        if(p === "carbon" || p === "check") return 1;      // isometric — চ্যাপ্টা চওড়া মাথা
+        if(p === "flame" || p === "lightning") return 2;   // teardrop — লম্বা সরু মাথা
+        if(p === "galaxy" || p === "neon" || p === "diamond") return 3; // compact muscle frame
+        return pvHash(it.name || "") % 2 === 0 ? 0 : 2;    // oval / teardrop
+      }
+      var VARIANT_LABEL = ["ওভাল হেড", "আইসোমেট্রিক হেড", "টিয়ারড্রপ হেড", "কমপ্যাক্ট মাসল ফ্রেম"];
       function pvCourtTexture(it){
         var ca = pvHex(it.colorA, "#0e7a4f"), cb = pvHex(it.colorB, "#ffd23e");
         var cv = document.createElement("canvas"); cv.width = 256; cv.height = 560;
@@ -1938,26 +2057,76 @@
       }
       function pvBuildRacket(it){
         var ca = pvHex(it.colorA, "#1565c0"), cb = pvHex(it.colorB, "#ffd23e");
+        var v = racketVariant(it);
+        var power = Math.max(0, Math.min(100, Number(it.power) || 80));
+        var speed = Math.max(0, Math.min(100, Number(it.speed) || 80));
         var grp = new THREE.Group();
-        var frameMat = pvMat(ca, 0.32, 0.55);
-        var head = new THREE.Mesh(new THREE.TorusGeometry(0.62, 0.05, 12, 56), frameMat);
-        head.scale.set(1, 1.3, 1); head.position.y = 0.82; grp.add(head);
-        var accent = new THREE.Mesh(new THREE.TorusGeometry(0.62, 0.016, 8, 56), pvMat(cb, 0.4, 0.3));
-        accent.scale.set(1, 1.3, 1); accent.position.set(0, 0.82, 0.052); grp.add(accent);
-        var strings = new THREE.Mesh(new THREE.CircleGeometry(0.60, 40),
-          new THREE.MeshBasicMaterial({ map: pvStringTexture(), transparent: true, side: THREE.DoubleSide }));
-        strings.scale.set(1, 1.3, 1); strings.position.y = 0.82; grp.add(strings);
-        var t1 = new THREE.Mesh(new THREE.CylinderGeometry(0.026, 0.026, 0.34, 10), frameMat);
-        t1.position.set(-0.13, 0.08, 0); t1.rotation.z = 0.5; grp.add(t1);
-        var t2 = t1.clone(); t2.position.x = 0.13; t2.rotation.z = -0.5; grp.add(t2);
-        var shaft = new THREE.Mesh(new THREE.CylinderGeometry(0.03, 0.03, 0.42, 12), frameMat);
-        shaft.position.y = -0.12; grp.add(shaft);
-        var grip = new THREE.Mesh(new THREE.CylinderGeometry(0.048, 0.052, 0.36, 14), pvMat("#20262b", 0.8, 0.05));
-        grip.position.y = -0.5; grp.add(grip);
-        for(var i = 0; i < 3; i++){
-          var ring = new THREE.Mesh(new THREE.TorusGeometry(0.05, 0.008, 8, 20), pvMat(cb, 0.5, 0.2));
-          ring.rotation.x = Math.PI / 2; ring.position.y = -0.38 - i * 0.12; grp.add(ring);
+        // ফ্রেমে আসল প্যাটার্নের টেক্সচার — স্ট্রাইপ/ফ্লেম/কার্বন/ডট ইত্যাদি ফ্রেমের গায়ে দেখা যাবে
+        var frameMat = new THREE.MeshStandardMaterial({ map: pvPatternTexture(it, 256, 256), roughness: 0.34, metalness: 0.45 });
+        var solidMat = pvMat(ca, 0.32, 0.55);
+        var accentMat = pvMat(cb, 0.4, 0.3);
+        // হেডের শেপ ভ্যারিয়েন্ট অনুযায়ী
+        var sx = [1, 1.14, 0.86, 1.05][v];
+        var sy = [1.3, 1.16, 1.4, 1.1][v];
+        var tube = [0.05, 0.056, 0.046, 0.068][v] + (power - 80) * 0.00012;
+        var head = new THREE.Mesh(new THREE.TorusGeometry(0.62, tube, 12, 56), frameMat);
+        head.scale.set(sx, sy, 1); head.position.y = 0.82; grp.add(head);
+        var accent = new THREE.Mesh(new THREE.TorusGeometry(0.62, 0.016, 8, 56), accentMat);
+        accent.scale.set(sx, sy, 1); accent.position.set(0, 0.82, tube + 0.014); grp.add(accent);
+        if(v === 1){
+          // isometric — মাথার উপরে সোজা ক্রসবার (চ্যাপ্টা টপের চেনা লুক)
+          var bar = new THREE.Mesh(new THREE.BoxGeometry(0.86, 0.045, 0.05), solidMat);
+          bar.position.set(0, 1.5, 0); grp.add(bar);
         }
+        if(v === 3){
+          // muscle frame — পাশে দুইটা মোটা পাওয়ার রিব
+          [-1, 1].forEach(function(sgn){
+            var rib = new THREE.Mesh(new THREE.TorusGeometry(0.62, 0.026, 8, 20, 1.1), solidMat);
+            rib.scale.set(sx, sy, 1); rib.position.y = 0.82;
+            rib.rotation.z = sgn > 0 ? -0.55 : Math.PI + 0.55 - 1.1;
+            grp.add(rib);
+          });
+        }
+        // স্ট্রিংয়ের ঘনত্ব আর রংও ভ্যারিয়েন্টে আলাদা
+        var step = [15, 12, 18, 13][v];
+        var tint = v === 3 ? "rgba(190,225,255,.9)" : (v === 2 ? "rgba(255,240,200,.9)" : "rgba(255,255,255,.85)");
+        var strings = new THREE.Mesh(new THREE.CircleGeometry(0.60, 40),
+          new THREE.MeshBasicMaterial({ map: pvStringTexture(step, tint), transparent: true, side: THREE.DoubleSide }));
+        strings.scale.set(sx, sy, 1); strings.position.y = 0.82; grp.add(strings);
+        // মাঝখানে ব্র্যান্ড ডট — দ্বিতীয় রঙে
+        var dot = new THREE.Mesh(new THREE.CircleGeometry(0.055, 16), new THREE.MeshBasicMaterial({ color: new THREE.Color(cb), side: THREE.DoubleSide }));
+        dot.position.set(0, 0.82, 0.006); grp.add(dot);
+        // থ্রোট: isometric/compact-এ T-জয়েন্ট, বাকিগুলোতে Y-জয়েন্ট
+        if(v === 1 || v === 3){
+          var tj = new THREE.Mesh(new THREE.BoxGeometry(0.13, 0.2, 0.055), solidMat);
+          tj.position.set(0, 0.06, 0); grp.add(tj);
+          var cross = new THREE.Mesh(new THREE.BoxGeometry(0.3, 0.045, 0.05), accentMat);
+          cross.position.set(0, 0.15, 0); grp.add(cross);
+        } else {
+          var t1 = new THREE.Mesh(new THREE.CylinderGeometry(0.026, 0.026, 0.36, 10), frameMat);
+          t1.position.set(-0.13, 0.08, 0); t1.rotation.z = 0.5; grp.add(t1);
+          var t2 = t1.clone(); t2.position.x = 0.13; t2.rotation.z = -0.5; grp.add(t2);
+        }
+        // শ্যাফট: স্পিড বেশি হলে লম্বা-সরু, পাওয়ার বেশি হলে মোটা
+        var shaftLen = 0.36 + (speed - 80) * 0.0016;
+        var shaftR = 0.03 + (power - 80) * 0.00018;
+        var shaft = new THREE.Mesh(new THREE.CylinderGeometry(shaftR, shaftR, shaftLen, 12), frameMat);
+        shaft.position.y = -0.02 - shaftLen / 2 + 0.1; grp.add(shaft);
+        // শ্যাফটে ডিজাইন ব্যান্ড (দ্বিতীয় রং)
+        var band = new THREE.Mesh(new THREE.CylinderGeometry(shaftR + 0.008, shaftR + 0.008, 0.07, 12), accentMat);
+        band.position.y = shaft.position.y + shaftLen * 0.22; grp.add(band);
+        // গ্রিপ: রং আইটেমের দ্বিতীয় রং থেকে গাঢ় শেড — প্রতিটা র‍্যাকেটের গ্রিপ আলাদা দেখাবে
+        var gripBase = new THREE.Color(cb).multiplyScalar(0.45);
+        var gripHex = "#" + gripBase.getHexString();
+        var gripTop = -0.02 - shaftLen + 0.1;
+        var grip = new THREE.Mesh(new THREE.CylinderGeometry(0.048, 0.052, 0.36, 14), pvMat(gripHex, 0.85, 0.02));
+        grip.position.y = gripTop - 0.16; grp.add(grip);
+        for(var i = 0; i < 3; i++){
+          var ring = new THREE.Mesh(new THREE.TorusGeometry(0.05, 0.008, 8, 20), accentMat);
+          ring.rotation.x = Math.PI / 2; ring.position.y = gripTop - 0.06 - i * 0.12; grp.add(ring);
+        }
+        var butt = new THREE.Mesh(new THREE.CylinderGeometry(0.056, 0.056, 0.035, 14), solidMat);
+        butt.position.y = gripTop - 0.35; grp.add(butt);
         return grp;
       }
       function pvBuildJersey(it){
@@ -2155,7 +2324,8 @@
         if($("itemEditor").hidden) return;
         pvShow($("pvEditorWrap"), editorItem());
         $("pvCaptionName").textContent = $("itName").value.trim() || "নতুন আইটেম";
-        $("pvCaptionType").textContent = TYPE_LABEL[$("itType").value] || "";
+        $("pvCaptionType").textContent = (TYPE_LABEL[$("itType").value] || "")
+          + ($("itType").value === "racket" ? " • " + VARIANT_LABEL[racketVariant(editorItem())] + " • " + (PATTERN_LABEL[$("itPattern").value] || "") + " ডিজাইন" : "");
       }
       ["itName", "itType", "itPattern", "itColorA", "itColorB"].forEach(function(id){
         $(id).addEventListener("input", refreshPvEditor);
@@ -2176,7 +2346,12 @@
         { n:"রয়েল এমারল্ড", p:"solid", a:"#046a38", b:"#ffd23e" },
         { n:"ক্যামো হান্টার", p:"camo", a:"#33691e", b:"#212121" },
         { n:"ভলকানো রেড", p:"flame", a:"#e65100", b:"#ffcc80" },
-        { n:"আর্জেন্টিনা", p:"stripes", a:"#75aadb", b:"#ffffff" }
+        { n:"আর্জেন্টিনা", p:"stripes", a:"#75aadb", b:"#ffffff" },
+        { n:"থান্ডার বোল্ট", p:"lightning", a:"#f9a825", b:"#1565c0" },
+        { n:"পোলকা ডট", p:"dots", a:"#ad1457", b:"#ffe082" },
+        { n:"চেক প্রো", p:"check", a:"#37474f", b:"#eceff1" },
+        { n:"সানসেট গ্র্যাডিয়েন্ট", p:"gradient", a:"#e65100", b:"#7b1fa2" },
+        { n:"ডায়মন্ড কাট", p:"diamond", a:"#00695c", b:"#ffd54f" }
       ];
       $("presetRow").innerHTML = PV_PRESETS.map(function(pr, i){
         return '<button type="button" class="preset-chip" data-preset="' + i + '"><span class="dot-pair" style="background:linear-gradient(135deg,' + pr.a + " 50%," + pr.b + ' 50%)"></span>' + esc(pr.n) + "</button>";
