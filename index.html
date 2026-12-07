@@ -409,7 +409,7 @@
             <div class="stat-card"><div class="label"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12h4l2.5-6 4 12L16 12h5"/></svg>আজকের সক্রিয় ইউজার</div><div class="value num" id="statDau">–</div><div class="sub" id="statDauDate">আজ</div></div>
             <div class="stat-card"><div class="label"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg>আজকের নতুন ইউজার</div><div class="value num" id="statNewToday">–</div><div class="sub">আজ প্রথম লগইন</div></div>
             <div class="stat-card"><div class="label"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="10.5" cy="8" r="5.2"/><path d="M14.3 12.3 20 19.5"/></svg>মোট ম্যাচ</div><div class="value num" id="statMatches">–</div><div class="sub">সব ইউজারের খেলা ম্যাচের যোগফল</div></div>
-            <div class="stat-card"><div class="label"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m12 4 2.4 4.9 5.4.8-3.9 3.8 1 5.4-4.9-2.6-4.9 2.6 1-5.4L4.2 9.7l5.4-.8z"/></svg>প্রিমিয়াম সদস্য</div><div class="value num" id="statPremium">–</div><div class="sub">সক্রিয় সাবস্ক্রিপশন</div></div>
+            <div class="stat-card"><div class="label"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m12 4 2.4 4.9 5.4.8-3.9 3.8 1 5.4-4.9-2.6-4.9 2.6 1-5.4L4.2 9.7l5.4-.8z"/></svg>প্রিমিয়াম সদস্য</div><div class="value num" id="statPremium">–</div><div class="sub">সক্রিয় — শপের সব আইটেম ফ্রি</div></div>
             <div class="stat-card"><div class="label"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="12" r="8.5"/><path d="M6 6l12 12"/></svg>ব্যান করা</div><div class="value num" id="statBanned">–</div><div class="sub" id="statBannedSub">ইউজার + ডিভাইস</div></div>
             <div class="stat-card"><div class="label"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="12" r="8.5"/><path d="M12 7.5v9M15 9.2c-.6-1-1.7-1.4-3-1.4-1.7 0-3 .9-3 2.2 0 2.9 6 1.6 6 4.4 0 1.3-1.3 2.2-3 2.2-1.3 0-2.4-.5-3-1.5"/></svg>মোট কয়েন</div><div class="value num" id="statCoins">–</div><div class="sub">সব ইউজারের হাতে থাকা কয়েন</div></div>
             <div class="stat-card"><div class="label"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 8h14l-1.2 11a2 2 0 0 1-2 1.8H8.2a2 2 0 0 1-2-1.8L5 8z"/><path d="M8.5 10V6.5a3.5 3.5 0 0 1 7 0V10"/></svg>শপ আইটেম</div><div class="value num" id="statShopItems">–</div><div class="sub" id="statShopSub">ক্যাটালগে মোট আইটেম</div></div>
@@ -521,9 +521,10 @@
 
         <!-- SUBSCRIPTIONS -->
         <section class="tab-page" id="tab-subs" hidden>
-          <div class="page-head"><h2>সাবস্ক্রিপশন</h2><span class="hint">প্রিমিয়াম দিলে গেমে সেই ইউজারের অ্যাকাউন্টে প্রিমিয়াম চালু হয়ে যাবে</span></div>
+          <div class="page-head"><h2>সাবস্ক্রিপশন</h2><span class="hint">প্রিমিয়াম সদস্যরা গেমের শপের সব আইটেম ফ্রি পায় — কোনো কয়েন লাগে না</span></div>
           <div class="panel">
             <h3>নতুন প্রিমিয়াম দিন</h3>
+            <p style="color:var(--muted); margin:0 0 12px; font-size:.94rem">যাকে প্রিমিয়াম দেবেন, সে মেয়াদ থাকা পর্যন্ত গেমের শপের <b>সব আইটেম — র‍্যাকেট, জার্সি, ক্যারেক্টার, ফিল্ড — সম্পূর্ণ ফ্রি</b> পাবে। কেনার সময় তার কয়েন থেকে কিছুই কাটা হবে না; ফ্রি নেওয়া আইটেমগুলো তার কেনা আইটেমের তালিকায় জমা হবে। মেয়াদ শেষ হলে বা প্রিমিয়াম তুলে নিলে আবার আগের মতো কয়েন দিয়ে কিনতে হবে (আগে ফ্রি পাওয়া আইটেমগুলো তার কাছেই থেকে যাবে)।</p>
             <div class="inline-form">
               <div class="f"><label for="subUserSelect">ইউজার বাছুন</label><select id="subUserSelect"></select></div>
               <div style="flex:0 1 130px"><label for="subDays">কত দিনের জন্য</label><input type="number" id="subDays" value="30" min="1" max="3650" /></div>
@@ -541,7 +542,7 @@
         <section class="tab-page" id="tab-shop" hidden>
           <div class="page-head"><h2>শপ / ক্যাটালগ</h2><span class="hint" id="shopCount">—</span></div>
           <div class="panel">
-            <p style="margin:0 0 10px; color:var(--muted); font-size:.95rem">এখানকার সব আইটেম গেমের শপে সাথে সাথে দেখাবে। দাম, ডিসকাউন্ট, পাওয়ার/স্পিড/কন্ট্রোল — সব এখান থেকে বদলানো যায়। ইউজাররা প্যানেল থেকে দেওয়া কয়েন দিয়ে এগুলো কিনবে। কোনো আইটেম “বন্ধ” রাখলে গেমের শপে সেটা দেখাবে না।</p>
+            <p style="margin:0 0 10px; color:var(--muted); font-size:.95rem">এখানকার সব আইটেম গেমের শপে সাথে সাথে দেখাবে। দাম, ডিসকাউন্ট, পাওয়ার/স্পিড/কন্ট্রোল — সব এখান থেকে বদলানো যায়। ইউজাররা প্যানেল থেকে দেওয়া কয়েন দিয়ে এগুলো কিনবে। কোনো আইটেম “বন্ধ” রাখলে গেমের শপে সেটা দেখাবে না। <b>প্রিমিয়াম সদস্যরা সব আইটেম ফ্রি পায়</b> — প্রিমিয়াম থাকলে কারো কয়েন কাটা হয় না, দাম যাই বসান না কেন।</p>
             <p style="margin:0 0 10px; font-size:.95rem"><b>নতুন র‍্যাকেট / জার্সি / ক্যারেক্টার / ফিল্ড যোগ করার ধাপ:</b> ১) নিচের “+ নতুন আইটেম যোগ করুন” চাপুন → ২) <b>ধরন</b> বাছুন (র‍্যাকেট, জার্সি, ক্যারেক্টার বা ফিল্ড) → ৩) দুইটা <b>রং</b> আর <b>প্যাটার্ন</b> দিয়ে নিজের মতো ডিজাইন করুন — নিচের <b>3D প্রিভিউতে</b> লাইভ দেখা যাবে, আঙুল/মাউস দিয়ে টেনে ঘুরিয়েও দেখা যায় → ৪) দাম আর পাওয়ার/স্পিড/কন্ট্রোল বসিয়ে <b>সেভ</b> করুন। ব্যাস — গেমের শপে আইটেমটা ঠিক এই ডিজাইনেই চলে যাবে।</p>
             <div class="row-actions">
               <button type="button" class="btn primary" id="newItemBtn">+ নতুন আইটেম যোগ করুন</button>
@@ -627,6 +628,7 @@
               <li>নিচের পুরো লেখাটা কপি করে ওখানকার পুরনো লেখা মুছে বসান, তারপর <b>Publish</b> চাপুন।</li>
               <li>এই রুলসে: প্রত্যেক ইউজার শুধু নিজের প্রোফাইল (info/profile) পড়তে ও লিখতে পারবে — নিজের সাবস্ক্রিপশন বা ব্যান স্ট্যাটাস নিজে বদলাতে পারবে না, ওগুলো শুধু অ্যাডমিন লিখতে পারে। অ্যাডমিনরা সব দেখতে ও বদলাতে পারবে, লগইন ছাড়া কেউ কিছুই পারবে না। লগইন করা ইউজার কোড দিয়ে মাল্টিপ্লেয়ার রুমে (rooms) ঢুকে খেলতে পারবে। মূল অ্যাডমিন: <code>mamungamingbdteam@gmail.com</code></li>
               <li><b>শপ ও কয়েনের নিয়মও এই রুলসেই আছে:</b> শপের ক্যাটালগ (<code>shop</code>) লগইন করা সবাই পড়তে পারবে, লিখতে পারবে শুধু অ্যাডমিন। ইউজারের কয়েন (<code>users/{uid}/coins</code>) বাড়াতে পারবে শুধু অ্যাডমিন (প্যানেল থেকে কয়েন দেওয়া); ইউজার নিজে শুধু কয়েন <b>কমাতে</b> পারবে (শপে কেনাকাটার সময়) — নিজে বাড়াতে পারবে না, তাই কেউ চিট করে কয়েন বানাতে পারবে না। কেনা আইটেমের তালিকা (<code>users/{uid}/purchases</code>) ইউজার নিজেই লিখবে। ঘোষণা (<code>announcements</code>) লগইন করা সবাই পড়বে, লিখবে শুধু অ্যাডমিন।</li>
+              <li><b>প্রিমিয়াম = শপের সব আইটেম ফ্রি:</b> যার <code>subscriptions/{uid}</code>-এ সক্রিয় প্রিমিয়াম আছে (<code>allFree: true</code>), গেম তাকে শপের সব আইটেম কয়েন ছাড়াই দেবে — ফ্রি নেওয়া আইটেম <code>purchases</code>-এ জমা হবে, কয়েনে হাত পড়বে না। এই রুলসে সাবস্ক্রিপশন লিখতে পারে <b>শুধু অ্যাডমিন</b>, তাই কোনো ইউজার নিজে নিজেকে প্রিমিয়াম বানিয়ে ফ্রি নিতে পারবে না। ইউজার নিজের সাবস্ক্রিপশন শুধু পড়তে পারবে (<code>subscriptions/{uid}</code> ও <code>users/{uid}/subscription</code> — প্যানেল প্রিমিয়াম দিলে দুই জায়গাতেই একই রেকর্ড লেখে)।</li>
               <li>Authentication → Settings → <b>Authorized domains</b>-এ এই প্যানেলের ডোমেইন আর গেমের ডোমেইন (<code>3d-badminton-bd.pages.dev</code>) যোগ করা আছে কিনা দেখুন — না থাকলে যোগ করুন, নাহলে Google লগইন কাজ করবে না।</li>
             </ol>
             <button type="button" class="btn primary" id="copyRulesBtn" style="margin-bottom:10px">রুলস কপি করুন</button>
@@ -640,7 +642,8 @@
               <li><code>users/{uid}</code> — এর নিচেই কয়েন ব্যালান্স ও কেনা আইটেমের নোড থাকে</li>
               <li><code>activity/{তারিখ}/{uid}</code> — প্রতিদিনের লগইন, ম্যাচ ও খেলার সময়</li>
               <li><code>bans/users/{uid}</code> ও <code>bans/devices/{deviceId}</code> — ব্যান তালিকা</li>
-              <li><code>subscriptions/{uid}</code> — প্রিমিয়াম প্ল্যান, শুরু ও মেয়াদ শেষের তারিখ</li>
+              <li><code>subscriptions/{uid}</code> — প্রিমিয়াম প্ল্যান, শুরু ও মেয়াদ শেষের তারিখ, আর <code>allFree: true</code> (প্রিমিয়াম সক্রিয় থাকলে গেমের শপের সব আইটেম ফ্রি)</li>
+              <li><code>users/{uid}/subscription</code> — উপরের প্রিমিয়াম রেকর্ডেরই আরেক কপি (প্যানেল দুই জায়গাতেই লেখে, গেম যেকোনো একটা পড়লেই প্রিমিয়াম চিনতে পারে)</li>
               <li><code>admins/{uid}</code> ও <code>adminEmails/{Gmail}</code> — অ্যাডমিন তালিকা</li>
               <li><code>rooms/{code}</code> — অনলাইন মাল্টিপ্লেয়ার রুম</li>
               <li><code>shop/items/{itemId}</code> — শপের ক্যাটালগ: র‍্যাকেট, জার্সি, ক্যারেক্টার, ফিল্ড — নাম, দাম, ডিসকাউন্ট, পাওয়ার/স্পিড/কন্ট্রোল, ডিজাইনের রং ও প্যাটার্ন (প্যানেলের “শপ / ক্যাটালগ” পেজ থেকে বদলানো যায়)</li>
@@ -1176,7 +1179,7 @@
         $("subsEmpty").hidden = keys.length > 0;
         $("subsList").innerHTML = keys.map(function(uid){
           var s = DATA.subs[uid], u = U(uid);
-          var sub = (u.email || uid) + " • প্ল্যান: " + (s.plan || "premium") + " • শুরু: " + fmtDate(s.startedAt);
+          var sub = (u.email || uid) + " • প্ল্যান: " + (s.plan || "premium") + " • শুরু: " + fmtDate(s.startedAt) + " • শপের সব আইটেম ফ্রি";
           return '<li><img src="' + esc(u.photoURL || "") + '" alt="" /><div class="grow"><b>' + esc(u.name || s.name || "নাম নেই") + '</b><span>' + esc(sub) + '</span></div><div class="when">মেয়াদ শেষ:<br />' + fmtDate(s.expiresAt) + '</div><button type="button" class="btn small danger-outline" data-act="revokesub" data-uid="' + esc(uid) + '">তুলে নাও</button></li>';
         }).join("");
       }
@@ -1576,13 +1579,22 @@
         var now = Date.now();
         var cur = activeSub(uid);
         var base = cur && cur.expiresAt && cur.expiresAt > now ? cur.expiresAt : now;
-        db.ref("subscriptions/" + uid).set({
-          plan: "premium", status: "active",
+        var rec = {
+          plan: "premium", status: "active", allFree: true,
           startedAt: cur && cur.startedAt ? cur.startedAt : now,
           expiresAt: base + days * 86400000,
           grantedBy: me.email
-        }).then(function(){ toast(userName(uid) + "-কে " + days + " দিনের প্রিমিয়াম দেওয়া হলো"); })
+        };
+        // allFree:true = এই ইউজার শপের সব আইটেম ফ্রি পাবে। একই রেকর্ড users/{uid}/subscription-এও
+        // রাখা হয়, যাতে গেম দুই জায়গা থেকেই প্রিমিয়াম অবস্থা নির্ভরযোগ্যভাবে পড়তে পারে।
+        db.ref("subscriptions/" + uid).set(rec)
+          .then(function(){ return db.ref("users/" + uid + "/subscription").set(rec); })
+          .then(function(){ toast(userName(uid) + "-কে " + days + " দিনের প্রিমিয়াম দেওয়া হলো — এখন শপের সব আইটেম তার জন্য ফ্রি"); })
           .catch(function(e){ toast("দেওয়া যায়নি: " + (e.message || e)); });
+      }
+      function revokeSub(uid){
+        return db.ref("subscriptions/" + uid).remove()
+          .then(function(){ return db.ref("users/" + uid + "/subscription").remove(); });
       }
       document.addEventListener("click", function(ev){
         var btn = ev.target.closest ? ev.target.closest("[data-act]") : null;
@@ -1625,13 +1637,13 @@
           });
         }
         else if(act === "givesub" && uid){
-          showConfirm("প্রিমিয়াম দিন", userName(uid) + "-কে ৩০ দিনের প্রিমিয়াম দেবেন? (আরো বেশি দিনের জন্য সাবস্ক্রিপশন পেজ ব্যবহার করুন)", "প্রিমিয়াম দিন", false, false, function(){
+          showConfirm("প্রিমিয়াম দিন", userName(uid) + "-কে ৩০ দিনের প্রিমিয়াম দেবেন? প্রিমিয়াম থাকলে সে গেমের শপের সব আইটেম ফ্রি পাবে — কয়েন লাগবে না। (আরো বেশি দিনের জন্য সাবস্ক্রিপশন পেজ ব্যবহার করুন)", "প্রিমিয়াম দিন", false, false, function(){
             grantSub(uid, 30);
           });
         }
         else if(act === "revokesub" && uid){
-          showConfirm("প্রিমিয়াম তুলে নিন", userName(uid) + "-এর প্রিমিয়াম এখনই বন্ধ হয়ে যাবে। সত্যিই তুলে নেবেন?", "তুলে নিন", true, false, function(){
-            db.ref("subscriptions/" + uid).remove()
+          showConfirm("প্রিমিয়াম তুলে নিন", userName(uid) + "-এর প্রিমিয়াম এখনই বন্ধ হয়ে যাবে — শপের সব আইটেম ফ্রি পাওয়া বন্ধ হবে, আবার কয়েন দিয়ে কিনতে হবে। (আগে ফ্রি পাওয়া আইটেমগুলো তার কাছেই থাকবে।) সত্যিই তুলে নেবেন?", "তুলে নিন", true, false, function(){
+            revokeSub(uid)
               .then(function(){ toast("প্রিমিয়াম তোলা হয়েছে"); })
               .catch(function(e){ toast("করা যায়নি: " + (e.message || e)); });
           });
