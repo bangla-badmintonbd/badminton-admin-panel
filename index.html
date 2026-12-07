@@ -216,6 +216,28 @@
       code{ background:var(--surface2); border:1px solid var(--line); border-radius:5px; padding:0 5px; font-size:.88em; word-break:break-all; }
       pre.rules code{ background:transparent; border:0; padding:0; }
 
+      /* ---------- shop ---------- */
+      .shop-form-grid{ display:grid; grid-template-columns:repeat(auto-fit,minmax(150px,1fr)); gap:0 12px; }
+      input[type="color"]{ border:1px solid var(--line); background:var(--surface); border-radius:8px; padding:3px; width:100%; height:2.6rem; cursor:pointer; }
+      .item-grid{ display:grid; grid-template-columns:repeat(auto-fill,minmax(235px,1fr)); gap:12px; margin-bottom:18px; }
+      .item-card{ background:var(--surface); border:1px solid var(--line); border-radius:var(--radius); box-shadow:var(--shadow); overflow:hidden; display:flex; flex-direction:column; }
+      .item-card.off{ opacity:.55; }
+      .item-swatch{ height:62px; position:relative; flex:none; }
+      .item-swatch .tag{ position:absolute; top:8px; left:8px; background:rgba(0,0,0,.55); color:#fff; font-size:.72rem; font-weight:700; padding:1px 8px; border-radius:999px; }
+      .item-body{ padding:12px 14px; display:flex; flex-direction:column; gap:7px; flex:1; }
+      .item-body b{ font-size:1rem; line-height:1.3; }
+      .item-price{ font-size:1.05rem; font-weight:700; }
+      .item-price s{ color:var(--muted); font-weight:400; font-size:.9rem; margin-right:6px; }
+      .item-price .off-badge{ background:var(--danger); color:#fff; font-size:.72rem; font-weight:700; padding:1px 7px; border-radius:999px; margin-left:6px; vertical-align:2px; }
+      .stat-line{ display:grid; grid-template-columns:64px 1fr 30px; align-items:center; gap:8px; font-size:.8rem; color:var(--muted); }
+      .stat-track{ height:7px; border-radius:99px; background:var(--surface2); border:1px solid var(--line); overflow:hidden; }
+      .stat-fill{ height:100%; background:var(--accent); border-radius:99px; }
+      .item-actions{ display:flex; gap:6px; flex-wrap:wrap; margin-top:auto; padding-top:6px; }
+      .badge.design{ background:#e3ecfd; color:#1d4ed8; border:1px solid #93b4f5; }
+      @media (prefers-color-scheme: dark){ .badge.design{ background:#16294d; color:#a9c3f7; border-color:#1d4ed8; } }
+      .group-title{ margin:18px 0 10px; font-size:1.12rem; }
+      .group-title:first-child{ margin-top:2px; }
+
       /* ---------- modal / toast ---------- */
       .modal-back{
         position:fixed; inset:0; background:rgba(5,15,10,.55); display:flex; align-items:center; justify-content:center;
@@ -307,6 +329,7 @@
           <button type="button" class="nav-btn" data-tab="activity"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12h4l2.5-6 4 12L16 12h5"/></svg>অ্যাক্টিভিটি</button>
           <button type="button" class="nav-btn" data-tab="bans"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="12" r="8.5"/><path d="M6 6l12 12"/></svg>ব্যান</button>
           <button type="button" class="nav-btn" data-tab="subs"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m12 4 2.4 4.9 5.4.8-3.9 3.8 1 5.4-4.9-2.6-4.9 2.6 1-5.4L4.2 9.7l5.4-.8z"/></svg>সাবস্ক্রিপশন</button>
+          <button type="button" class="nav-btn" data-tab="shop"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 8h14l-1.2 11a2 2 0 0 1-2 1.8H8.2a2 2 0 0 1-2-1.8L5 8z"/><path d="M8.5 10V6.5a3.5 3.5 0 0 1 7 0V10"/></svg>শপ / ক্যাটালগ</button>
           <button type="button" class="nav-btn" data-tab="admins"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3 4 6v5c0 5 3.4 8.4 8 10 4.6-1.6 8-5 8-10V6z"/><path d="m9 11.6 2.2 2.2L15.4 9.6"/></svg>অ্যাডমিন</button>
           <button type="button" class="nav-btn" data-tab="rules"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M7 3h7l4 4v14H7z"/><path d="M14 3v4h4M10 12h5M10 16h5"/></svg>রুলস ও সেটআপ</button>
         </nav>
@@ -335,6 +358,8 @@
             <div class="stat-card"><div class="label"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="10.5" cy="8" r="5.2"/><path d="M14.3 12.3 20 19.5"/></svg>মোট ম্যাচ</div><div class="value num" id="statMatches">–</div><div class="sub">সব ইউজারের খেলা ম্যাচের যোগফল</div></div>
             <div class="stat-card"><div class="label"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m12 4 2.4 4.9 5.4.8-3.9 3.8 1 5.4-4.9-2.6-4.9 2.6 1-5.4L4.2 9.7l5.4-.8z"/></svg>প্রিমিয়াম সদস্য</div><div class="value num" id="statPremium">–</div><div class="sub">সক্রিয় সাবস্ক্রিপশন</div></div>
             <div class="stat-card"><div class="label"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="12" r="8.5"/><path d="M6 6l12 12"/></svg>ব্যান করা</div><div class="value num" id="statBanned">–</div><div class="sub" id="statBannedSub">ইউজার + ডিভাইস</div></div>
+            <div class="stat-card"><div class="label"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="12" r="8.5"/><path d="M12 7.5v9M15 9.2c-.6-1-1.7-1.4-3-1.4-1.7 0-3 .9-3 2.2 0 2.9 6 1.6 6 4.4 0 1.3-1.3 2.2-3 2.2-1.3 0-2.4-.5-3-1.5"/></svg>মোট কয়েন</div><div class="value num" id="statCoins">–</div><div class="sub">সব ইউজারের হাতে থাকা কয়েন</div></div>
+            <div class="stat-card"><div class="label"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 8h14l-1.2 11a2 2 0 0 1-2 1.8H8.2a2 2 0 0 1-2-1.8L5 8z"/><path d="M8.5 10V6.5a3.5 3.5 0 0 1 7 0V10"/></svg>শপ আইটেম</div><div class="value num" id="statShopItems">–</div><div class="sub" id="statShopSub">ক্যাটালগে মোট আইটেম</div></div>
           </div>
           <div class="panel">
             <h3>গত ৭ দিনের সক্রিয় ইউজার</h3>
@@ -350,11 +375,37 @@
               <ul class="mini-list" id="recentUsersList"></ul>
             </div>
           </div>
+          <div class="panel">
+            <h3>গেমে ঘোষণা (সব খেলোয়াড় দেখবে)</h3>
+            <p style="color:var(--muted); margin:0 0 10px; font-size:.94rem">এখানে লিখে পাঠালে গেমের মেনুতে সব খেলোয়াড়ের কাছে ঘোষণাটা দেখাবে। বর্তমান ঘোষণা: <b id="announceCurrent" style="color:var(--ink)">কোনো ঘোষণা নেই</b></p>
+            <div class="inline-form">
+              <div class="f"><label for="announceInput">ঘোষণার লেখা</label><input type="text" id="announceInput" placeholder="যেমন: আজ রাত ৯টায় টুর্নামেন্ট! নতুন র‍্যাকেট এসেছে শপে" maxlength="160" /></div>
+              <button type="button" class="btn primary" id="announceSendBtn">ঘোষণা পাঠান</button>
+              <button type="button" class="btn danger-outline" id="announceClearBtn">ঘোষণা মুছুন</button>
+            </div>
+          </div>
         </section>
 
         <!-- USERS -->
         <section class="tab-page" id="tab-users" hidden>
           <div class="page-head"><h2>ইউজার</h2><span class="hint" id="usersCount">—</span></div>
+          <div class="panel" id="coinPanel">
+            <h3>কয়েন দিন — ইউজার এই কয়েন দিয়ে শপ থেকে র‍্যাকেট, জার্সি, ক্যারেক্টার ও ফিল্ড কিনবে</h3>
+            <div class="inline-form">
+              <div class="f"><label for="coinUserSelect">ইউজার বাছুন</label><select id="coinUserSelect"></select></div>
+              <div style="flex:0 1 150px"><label for="coinMode">কী করবেন</label><select id="coinMode"><option value="add">কয়েন যোগ করুন</option><option value="sub">কয়েন কেটে নিন</option><option value="set">ব্যালান্স সেট করুন</option></select></div>
+              <div style="flex:0 1 140px"><label for="coinAmount">কয়েনের পরিমাণ</label><input type="number" id="coinAmount" value="500" min="0" max="10000000" /></div>
+              <div class="f"><label for="coinNote">নোট (ঐচ্ছিক)</label><input type="text" id="coinNote" placeholder="যেমন: টুর্নামেন্ট পুরস্কার" maxlength="80" /></div>
+              <button type="button" class="btn primary" id="coinGiveBtn">কয়েন দিন</button>
+            </div>
+            <div class="row-actions" style="margin-top:10px">
+              <button type="button" class="btn small" data-coin-preset="100">+100</button>
+              <button type="button" class="btn small" data-coin-preset="500">+500</button>
+              <button type="button" class="btn small" data-coin-preset="1000">+1,000</button>
+              <button type="button" class="btn small" data-coin-preset="5000">+5,000</button>
+              <button type="button" class="btn small" data-coin-preset="10000">+10,000</button>
+            </div>
+          </div>
           <div class="toolbar">
             <input type="text" id="userSearch" class="grow" placeholder="নাম বা Gmail দিয়ে খুঁজুন…" autocomplete="off" />
             <select id="userFilter" style="width:auto; flex:0 1 170px">
@@ -373,6 +424,11 @@
               </table>
             </div>
             <div class="empty" id="usersEmpty" hidden>কোনো ইউজার পাওয়া যায়নি। গেমে Google দিয়ে লগইন করলেই ইউজার এখানে দেখা যাবে।</div>
+          </div>
+          <div class="panel">
+            <h3>সাম্প্রতিক কয়েন লেনদেন (প্যানেল থেকে)</h3>
+            <ul class="mini-list" id="coinLogList"></ul>
+            <div class="empty" id="coinLogEmpty" hidden>এখনো প্যানেল থেকে কোনো কয়েন দেওয়া হয়নি।</div>
           </div>
         </section>
 
@@ -428,6 +484,61 @@
           </div>
         </section>
 
+        <!-- SHOP -->
+        <section class="tab-page" id="tab-shop" hidden>
+          <div class="page-head"><h2>শপ / ক্যাটালগ</h2><span class="hint" id="shopCount">—</span></div>
+          <div class="panel">
+            <p style="margin:0 0 10px; color:var(--muted); font-size:.95rem">এখানকার সব আইটেম গেমের শপে সাথে সাথে দেখাবে। দাম, ডিসকাউন্ট, পাওয়ার/স্পিড/কন্ট্রোল — সব এখান থেকে বদলানো যায়। ইউজাররা প্যানেল থেকে দেওয়া কয়েন দিয়ে এগুলো কিনবে। কোনো আইটেম “বন্ধ” রাখলে গেমের শপে সেটা দেখাবে না।</p>
+            <div class="row-actions">
+              <button type="button" class="btn primary" id="newItemBtn">+ নতুন আইটেম যোগ করুন</button>
+              <button type="button" class="btn" id="seedBtn">ডিফল্ট ক্যাটালগ বসান (৩০ র‍্যাকেট, ১২ জার্সি, ৮ ক্যারেক্টার, ৬ ফিল্ড)</button>
+            </div>
+          </div>
+          <div class="panel" id="itemEditor" hidden>
+            <h3 id="editorTitle">নতুন আইটেম</h3>
+            <div class="shop-form-grid">
+              <label class="field">আইটেমের নাম<input type="text" id="itName" placeholder="যেমন: Dragon Flame X" maxlength="60" /></label>
+              <label class="field">ধরন<select id="itType"><option value="racket">র‍্যাকেট</option><option value="jersey">জার্সি</option><option value="character">ক্যারেক্টার</option><option value="field">ফিল্ড / কোর্ট</option></select></label>
+              <label class="field">দাম (কয়েন)<input type="number" id="itPrice" value="1000" min="0" max="1000000" /></label>
+              <label class="field">ডিসকাউন্ট (%)<input type="number" id="itDiscount" value="0" min="0" max="90" /></label>
+              <label class="field">প্রিমিয়াম আইটেম?<select id="itPremium"><option value="1">হ্যাঁ — প্রিমিয়াম</option><option value="0">না — সাধারণ</option></select></label>
+              <label class="field">ডিজাইন এডিশন?<select id="itDesign"><option value="0">না</option><option value="1">হ্যাঁ — স্পেশাল ডিজাইন</option></select></label>
+              <label class="field">শপে চালু আছে?<select id="itActive"><option value="1">চালু</option><option value="0">বন্ধ</option></select></label>
+              <label class="field">দেশ (শুধু জার্সির জন্য)<input type="text" id="itCountry" placeholder="যেমন: Bangladesh" maxlength="30" /></label>
+            </div>
+            <div class="shop-form-grid">
+              <label class="field">পাওয়ার (0–100)<input type="number" id="itPower" value="80" min="0" max="100" /></label>
+              <label class="field">স্পিড (0–100)<input type="number" id="itSpeed" value="80" min="0" max="100" /></label>
+              <label class="field">কন্ট্রোল (0–100)<input type="number" id="itControl" value="80" min="0" max="100" /></label>
+              <label class="field">ডিজাইন প্যাটার্ন<select id="itPattern"><option value="solid">একরঙা</option><option value="stripes">স্ট্রাইপ</option><option value="flame">আগুনের শিখা</option><option value="carbon">কার্বন</option><option value="neon">নিয়ন</option><option value="wave">ঢেউ</option><option value="galaxy">গ্যালাক্সি</option><option value="camo">ক্যামো</option></select></label>
+              <label class="field">মূল রং<input type="color" id="itColorA" value="#0e7a4f" /></label>
+              <label class="field">দ্বিতীয় রং<input type="color" id="itColorB" value="#ffd23e" /></label>
+            </div>
+            <p style="color:var(--muted); font-size:.88rem; margin:0 0 12px">জার্সির ক্ষেত্রে পাওয়ার/স্পিড/কন্ট্রোল হলো বোনাস পয়েন্ট (যেমন ৫–১৫)। ফিল্ডের জন্য স্ট্যাট লাগে না — ০ রাখলেই হবে। দুইটা রং আর প্যাটার্ন মিলেই গেমে আইটেমের ডিজাইন তৈরি হবে, তাই প্রতিটা আইটেমের রং আলাদা রাখুন।</p>
+            <div class="row-actions">
+              <button type="button" class="btn primary" id="itemSaveBtn">সেভ করুন</button>
+              <button type="button" class="btn" id="itemCancelBtn">বাতিল</button>
+            </div>
+          </div>
+          <div class="toolbar">
+            <input type="text" id="shopSearch" class="grow" placeholder="আইটেমের নাম দিয়ে খুঁজুন…" autocomplete="off" />
+            <select id="shopFilter" style="width:auto; flex:0 1 180px">
+              <option value="all">সব ধরন</option>
+              <option value="racket">শুধু র‍্যাকেট</option>
+              <option value="jersey">শুধু জার্সি</option>
+              <option value="character">শুধু ক্যারেক্টার</option>
+              <option value="field">শুধু ফিল্ড</option>
+              <option value="premium">শুধু প্রিমিয়াম</option>
+              <option value="sale">শুধু ডিসকাউন্ট চলছে</option>
+              <option value="off">শুধু বন্ধ রাখা</option>
+            </select>
+          </div>
+          <div id="shopGroups"></div>
+          <div class="panel" id="shopEmpty" hidden>
+            <div class="empty">ক্যাটালগে এখনো কোনো আইটেম নেই। উপরের “ডিফল্ট ক্যাটালগ বসান” বাটনে চাপ দিলে তৈরি করা ৫৬টা আইটেম একসাথে বসে যাবে — তারপর চাইলে প্রতিটার দাম/ডিসকাউন্ট/স্ট্যাট বদলাতে পারবেন।</div>
+          </div>
+        </section>
+
         <!-- ADMINS -->
         <section class="tab-page" id="tab-admins" hidden>
           <div class="page-head"><h2>অ্যাডমিন</h2><span class="hint">শুধু অ্যাডমিনরাই এই প্যানেলে ঢুকতে পারে</span></div>
@@ -456,6 +567,7 @@
               <li>বাম পাশে <b>Build → Realtime Database → Rules</b> ট্যাবে যান।</li>
               <li>নিচের পুরো লেখাটা কপি করে ওখানকার পুরনো লেখা মুছে বসান, তারপর <b>Publish</b> চাপুন।</li>
               <li>এই রুলসে: প্রত্যেক ইউজার শুধু নিজের প্রোফাইল (info/profile) পড়তে ও লিখতে পারবে — নিজের সাবস্ক্রিপশন বা ব্যান স্ট্যাটাস নিজে বদলাতে পারবে না, ওগুলো শুধু অ্যাডমিন লিখতে পারে। অ্যাডমিনরা সব দেখতে ও বদলাতে পারবে, লগইন ছাড়া কেউ কিছুই পারবে না। লগইন করা ইউজার কোড দিয়ে মাল্টিপ্লেয়ার রুমে (rooms) ঢুকে খেলতে পারবে। মূল অ্যাডমিন: <code>mamungamingbdteam@gmail.com</code></li>
+              <li><b>শপ ও কয়েনের নিয়মও এই রুলসেই আছে:</b> শপের ক্যাটালগ (<code>shop</code>) লগইন করা সবাই পড়তে পারবে, লিখতে পারবে শুধু অ্যাডমিন। ইউজারের কয়েন (<code>users/{uid}/coins</code>) বাড়াতে পারবে শুধু অ্যাডমিন (প্যানেল থেকে কয়েন দেওয়া); ইউজার নিজে শুধু কয়েন <b>কমাতে</b> পারবে (শপে কেনাকাটার সময়) — নিজে বাড়াতে পারবে না, তাই কেউ চিট করে কয়েন বানাতে পারবে না। কেনা আইটেমের তালিকা (<code>users/{uid}/purchases</code>) ইউজার নিজেই লিখবে। ঘোষণা (<code>announcements</code>) লগইন করা সবাই পড়বে, লিখবে শুধু অ্যাডমিন।</li>
               <li>Authentication → Settings → <b>Authorized domains</b>-এ এই প্যানেলের ডোমেইন আর গেমের ডোমেইন (<code>3d-badminton-bd.pages.dev</code>) যোগ করা আছে কিনা দেখুন — না থাকলে যোগ করুন, নাহলে Google লগইন কাজ করবে না।</li>
             </ol>
             <button type="button" class="btn primary" id="copyRulesBtn" style="margin-bottom:10px">রুলস কপি করুন</button>
@@ -470,6 +582,11 @@
               <li><code>subscriptions/{uid}</code> — প্রিমিয়াম প্ল্যান, শুরু ও মেয়াদ শেষের তারিখ</li>
               <li><code>admins/{uid}</code> ও <code>adminEmails/{Gmail}</code> — অ্যাডমিন তালিকা</li>
               <li><code>rooms/{code}</code> — অনলাইন মাল্টিপ্লেয়ার রুম</li>
+              <li><code>shop/items/{itemId}</code> — শপের ক্যাটালগ: র‍্যাকেট, জার্সি, ক্যারেক্টার, ফিল্ড — নাম, দাম, ডিসকাউন্ট, পাওয়ার/স্পিড/কন্ট্রোল, ডিজাইনের রং ও প্যাটার্ন (প্যানেলের “শপ / ক্যাটালগ” পেজ থেকে বদলানো যায়)</li>
+              <li><code>users/{uid}/coins</code> — ইউজারের কয়েন ব্যালান্স (প্যানেল থেকে দেওয়া হয়; গেমে কেনাকাটায় কমে)</li>
+              <li><code>users/{uid}/purchases/{itemId}</code> — ইউজারের কেনা আইটেমের তালিকা</li>
+              <li><code>coinLog/{id}</code> — প্যানেল থেকে কয়েন দেওয়ার হিস্ট্রি</li>
+              <li><code>announcements/current</code> — গেমে দেখানো ঘোষণা (ড্যাশবোর্ড থেকে পাঠানো যায়)</li>
             </ul>
           </div>
           <div class="panel">
@@ -586,9 +703,10 @@
 
       /* ================= state ================= */
       var auth = null, db = null, me = null, listenersOn = false, rulesProblem = false;
-      var DATA = { users:{}, activity:{}, bansUsers:{}, bansDevices:{}, subs:{}, admins:{}, adminEmails:{} };
+      var DATA = { users:{}, activity:{}, bansUsers:{}, bansDevices:{}, subs:{}, admins:{}, adminEmails:{}, shopItems:{}, coinLog:{}, announcement:null };
       var activeTab = "dashboard";
       var activityDate = dhakaDateStr();
+      var editingItemId = null;
 
       function showScreen(which){
         $("bootScreen").hidden = which !== "boot";
@@ -715,6 +833,9 @@
         bind("subscriptions", "subs");
         bind("admins", "admins");
         bind("adminEmails", "adminEmails");
+        bind("shop/items", "shopItems");
+        bind("coinLog", "coinLog");
+        db.ref("announcements/current").on("value", function(s){ DATA.announcement = s.val(); renderAnnouncement(); }, onDataErr);
         // a successful read anywhere clears the rules warning
         db.ref("users").once("value").then(function(){ if(rulesProblem){ rulesProblem = false; $("rulesBanner").hidden = true; } }).catch(function(){});
         renderAll();
@@ -743,6 +864,9 @@
         renderBans();
         renderSubs();
         renderAdmins();
+        renderCoinPanel();
+        renderShop();
+        renderAnnouncement();
         $("dashUpdated").textContent = "সর্বশেষ আপডেট: " + fmtDateTime(Date.now());
       }
 
@@ -766,6 +890,13 @@
         $("statPremium").textContent = premiumCount;
         $("statBanned").textContent = banU + banD;
         $("statBannedSub").textContent = banU + " ইউজার + " + banD + " ডিভাইস";
+        var totalCoins = 0;
+        uids.forEach(function(uid){ totalCoins += Number(users[uid].coins) || 0; });
+        $("statCoins").textContent = totalCoins.toLocaleString("en-US");
+        var shopKeys = Object.keys(DATA.shopItems || {});
+        var shopActive = shopKeys.filter(function(k){ return DATA.shopItems[k] && DATA.shopItems[k].active !== false; }).length;
+        $("statShopItems").textContent = shopKeys.length;
+        $("statShopSub").textContent = shopActive + "টা চালু, " + (shopKeys.length - shopActive) + "টা বন্ধ";
 
         // 7-day chart
         var days = [];
@@ -850,11 +981,12 @@
             if(DATA.bansDevices[dev]) acts += '<button type="button" class="btn small" data-act="unbandev" data-dev="' + esc(dev) + '">ডিভাইস ব্যান তোলো</button>';
             else acts += '<button type="button" class="btn small danger-outline" data-act="bandev" data-uid="' + esc(uid) + '">ডিভাইস ব্যান</button>';
           }
+          acts += '<button type="button" class="btn small" data-act="coins" data-uid="' + esc(uid) + '">কয়েন দাও</button>';
           if(activeSub(uid)) acts += '<button type="button" class="btn small" data-act="revokesub" data-uid="' + esc(uid) + '">প্রিমিয়াম তোলো</button>';
           else acts += '<button type="button" class="btn small" data-act="givesub" data-uid="' + esc(uid) + '">প্রিমিয়াম দাও</button>';
           return "<tr>"
             + '<td data-label="ইউজার"><div class="user-cell"><img src="' + esc(u.photoURL || "") + '" alt="" /><div><b>' + esc(u.name || "নাম নেই") + '</b><span>' + esc(u.email || "") + "</span></div></div></td>"
-            + '<td data-label="লেভেল / কয়েন"><span class="num">Lv ' + (u.level != null ? u.level : "—") + "</span> • " + (u.coins != null ? u.coins : "—") + " কয়েন</td>"
+            + '<td data-label="লেভেল / কয়েন"><span class="num">Lv ' + (u.level != null ? u.level : "—") + "</span> • " + userCoins(uid) + " কয়েন</td>"
             + '<td data-label="ম্যাচ (জয়–হার)"><span class="num">' + (u.matches != null ? u.matches : "—") + "</span> (" + (u.wins != null ? u.wins : "—") + "–" + (u.losses != null ? u.losses : "—") + ")</td>"
             + '<td data-label="শেষ সক্রিয়">' + fmtDateTime(u.lastActive) + "</td>"
             + '<td data-label="স্ট্যাটাস">' + statusBadges(uid) + "</td>"
@@ -990,6 +1122,298 @@
         }).catch(function(e){ toast("যোগ করা যায়নি: " + (e.message || e)); });
       });
 
+      /* ================= coins ================= */
+      function userCoins(uid){
+        var u = DATA.users[uid] || {};
+        if(u.coins != null && !isNaN(Number(u.coins))) return Number(u.coins);
+        if(u.profile && u.profile.coins != null && !isNaN(Number(u.profile.coins))) return Number(u.profile.coins);
+        return 0;
+      }
+      function renderCoinPanel(){
+        var sel = $("coinUserSelect");
+        var cur = sel.value;
+        var uids = Object.keys(DATA.users).sort(function(a,b){ return (DATA.users[b].lastActive || 0) - (DATA.users[a].lastActive || 0); });
+        sel.innerHTML = uids.length
+          ? uids.map(function(uid){ var u = DATA.users[uid] || {}; return '<option value="' + esc(uid) + '">' + esc((u.name || "নাম নেই") + " — " + (u.email || uid) + " • ব্যালান্স: " + userCoins(uid) + " কয়েন") + "</option>"; }).join("")
+          : '<option value="">কোনো ইউজার নেই</option>';
+        if(cur) sel.value = cur;
+        var log = DATA.coinLog || {};
+        var keys = Object.keys(log).sort(function(a,b){ return (log[b].at || 0) - (log[a].at || 0); }).slice(0, 12);
+        $("coinLogEmpty").hidden = keys.length > 0;
+        $("coinLogList").innerHTML = keys.map(function(k){
+          var e = log[k] || {};
+          var amt = Number(e.amount) || 0;
+          var label = (e.mode === "set" ? "ব্যালান্স সেট: " : (amt >= 0 ? "+" : "")) + amt + " কয়েন";
+          var sub = (e.userEmail || e.uid || "") + (e.note ? " • " + e.note : "") + (e.by ? " • দিয়েছেন: " + e.by : "") + " • নতুন ব্যালান্স: " + (e.balanceAfter != null ? e.balanceAfter : "—");
+          return '<li><div class="grow"><b>' + esc((e.userName || "ইউজার") + " — " + label) + '</b><span>' + esc(sub) + '</span></div><div class="when">' + fmtDateTime(e.at) + "</div></li>";
+        }).join("");
+      }
+      function giveCoins(uid, mode, amount, note){
+        var curBal = userCoins(uid);
+        var next;
+        if(mode === "set") next = amount;
+        else if(mode === "sub") next = curBal - amount;
+        else next = curBal + amount;
+        if(next < 0){ toast("ব্যালান্স মাইনাস হতে পারবে না — এই ইউজারের আছে " + curBal + " কয়েন"); return; }
+        db.ref("users/" + uid + "/coins").set(next).then(function(){
+          var u = DATA.users[uid] || {};
+          return db.ref("coinLog").push({
+            uid: uid, userName: u.name || "", userEmail: u.email || "",
+            mode: mode, amount: mode === "set" ? next : (mode === "sub" ? -amount : amount),
+            balanceAfter: next, note: note || "", by: me.email, at: Date.now()
+          });
+        }).then(function(){
+          toast(userName(uid) + "-এর ব্যালান্স এখন " + next + " কয়েন");
+        }).catch(function(e){ toast("কয়েন দেওয়া যায়নি: " + (e.message || e) + " — রুলস আপডেট করা না থাকলে “রুলস ও সেটআপ” পেজের নতুন রুলস Publish করুন"); });
+      }
+      $("coinGiveBtn").addEventListener("click", function(){
+        var uid = $("coinUserSelect").value;
+        var mode = $("coinMode").value;
+        var amount = parseInt($("coinAmount").value, 10);
+        var note = $("coinNote").value.trim();
+        if(!uid){ toast("আগে ইউজার বাছুন"); return; }
+        if(isNaN(amount) || amount < 0){ toast("কয়েনের পরিমাণ ঠিকমতো দিন"); return; }
+        var what = mode === "set" ? ("ব্যালান্স " + amount + " কয়েন সেট করবেন") : (mode === "sub" ? (amount + " কয়েন কেটে নেবেন") : (amount + " কয়েন যোগ করবেন"));
+        showConfirm("কয়েন নিশ্চিত করুন", userName(uid) + "-এর অ্যাকাউন্টে " + what + "? বর্তমান ব্যালান্স: " + userCoins(uid) + " কয়েন।", "হ্যাঁ, করুন", false, false, function(){
+          giveCoins(uid, mode, amount, note);
+        });
+      });
+      document.querySelectorAll("[data-coin-preset]").forEach(function(b){
+        b.addEventListener("click", function(){
+          $("coinMode").value = "add";
+          $("coinAmount").value = b.getAttribute("data-coin-preset");
+          $("coinAmount").focus();
+        });
+      });
+
+      /* ================= announcements ================= */
+      function renderAnnouncement(){
+        var a = DATA.announcement;
+        $("announceCurrent").textContent = a && a.text ? a.text : "কোনো ঘোষণা নেই";
+      }
+      $("announceSendBtn").addEventListener("click", function(){
+        var text = $("announceInput").value.trim();
+        if(!text){ toast("আগে ঘোষণার লেখা লিখুন"); return; }
+        db.ref("announcements/current").set({ text: text, at: Date.now(), by: me.email })
+          .then(function(){ $("announceInput").value = ""; toast("ঘোষণা পাঠানো হয়েছে — গেমে সবাই দেখতে পাবে"); })
+          .catch(function(e){ toast("পাঠানো যায়নি: " + (e.message || e)); });
+      });
+      $("announceClearBtn").addEventListener("click", function(){
+        showConfirm("ঘোষণা মুছুন", "বর্তমান ঘোষণাটা গেম থেকে সরিয়ে দেবেন?", "মুছে দিন", true, false, function(){
+          db.ref("announcements/current").remove()
+            .then(function(){ toast("ঘোষণা মোছা হয়েছে"); })
+            .catch(function(e){ toast("করা যায়নি: " + (e.message || e)); });
+        });
+      });
+
+      /* ================= shop ================= */
+      var TYPE_LABEL = { racket:"র‍্যাকেট", jersey:"জার্সি", character:"ক্যারেক্টার", field:"ফিল্ড / কোর্ট" };
+      var PATTERN_LABEL = { solid:"একরঙা", stripes:"স্ট্রাইপ", flame:"আগুনের শিখা", carbon:"কার্বন", neon:"নিয়ন", wave:"ঢেউ", galaxy:"গ্যালাক্সি", camo:"ক্যামো" };
+      function finalPrice(it){
+        var p = Number(it.price) || 0, d = Math.min(90, Math.max(0, Number(it.discount) || 0));
+        return Math.round(p * (1 - d / 100));
+      }
+      function itemCard(id, it){
+        var off = it.active === false;
+        var price = Number(it.price) || 0, disc = Number(it.discount) || 0;
+        var priceHtml = disc > 0
+          ? "<s>" + price.toLocaleString("en-US") + "</s>" + finalPrice(it).toLocaleString("en-US") + ' কয়েন<span class="off-badge">-' + disc + "%</span>"
+          : price.toLocaleString("en-US") + " কয়েন";
+        var badges = "";
+        if(it.premium) badges += '<span class="badge premium">প্রিমিয়াম</span> ';
+        if(it.design) badges += '<span class="badge design">ডিজাইন এডিশন</span> ';
+        if(it.country) badges += '<span class="badge free">' + esc(it.country) + "</span> ";
+        if(off) badges += '<span class="badge banned">বন্ধ</span>';
+        var stats = "";
+        if(it.type !== "field"){
+          [["পাওয়ার", it.power], ["স্পিড", it.speed], ["কন্ট্রোল", it.control]].forEach(function(s){
+            var v = Math.max(0, Math.min(100, Number(s[1]) || 0));
+            stats += '<div class="stat-line"><span>' + s[0] + '</span><div class="stat-track"><div class="stat-fill" style="width:' + v + '%"></div></div><span class="num">' + v + "</span></div>";
+          });
+        }
+        var ca = /^#[0-9a-fA-F]{6}$/.test(it.colorA || "") ? it.colorA : "#0e7a4f";
+        var cb = /^#[0-9a-fA-F]{6}$/.test(it.colorB || "") ? it.colorB : "#ffd23e";
+        return '<div class="item-card' + (off ? " off" : "") + '">'
+          + '<div class="item-swatch" style="background:linear-gradient(120deg,' + ca + ',' + cb + ')"><span class="tag">' + esc(PATTERN_LABEL[it.pattern] || "একরঙা") + "</span></div>"
+          + '<div class="item-body"><b>' + esc(it.name || "নাম নেই") + "</b>"
+          + "<div>" + badges + "</div>"
+          + '<div class="item-price num">' + priceHtml + "</div>"
+          + stats
+          + '<div class="item-actions">'
+          + '<button type="button" class="btn small" data-act="edititem" data-item="' + esc(id) + '">এডিট</button>'
+          + '<button type="button" class="btn small" data-act="toggleitem" data-item="' + esc(id) + '">' + (off ? "চালু করুন" : "বন্ধ রাখুন") + "</button>"
+          + '<button type="button" class="btn small danger-outline" data-act="delitem" data-item="' + esc(id) + '">মুছুন</button>'
+          + "</div></div></div>";
+      }
+      function renderShop(){
+        var items = DATA.shopItems || {};
+        var allKeys = Object.keys(items);
+        var q = ($("shopSearch").value || "").toLowerCase();
+        var f = $("shopFilter").value;
+        var keys = allKeys.filter(function(id){
+          var it = items[id] || {};
+          if(q && (it.name || "").toLowerCase().indexOf(q) === -1) return false;
+          if(f === "all") return true;
+          if(f === "premium") return !!it.premium;
+          if(f === "sale") return (Number(it.discount) || 0) > 0;
+          if(f === "off") return it.active === false;
+          return it.type === f;
+        });
+        $("shopCount").textContent = "মোট " + allKeys.length + "টা আইটেম, দেখানো হচ্ছে " + keys.length + "টা";
+        $("shopEmpty").hidden = allKeys.length > 0;
+        var order = ["racket", "jersey", "character", "field"];
+        var html = "";
+        order.forEach(function(t){
+          var group = keys.filter(function(id){ return (items[id] || {}).type === t; })
+            .sort(function(a,b){ return (Number(items[b].price) || 0) - (Number(items[a].price) || 0); });
+          if(!group.length) return;
+          html += '<h3 class="group-title">' + TYPE_LABEL[t] + " (" + group.length + ')</h3><div class="item-grid">'
+            + group.map(function(id){ return itemCard(id, items[id]); }).join("") + "</div>";
+        });
+        $("shopGroups").innerHTML = html || (allKeys.length ? '<div class="panel"><div class="empty">এই খোঁজে/ফিল্টারে কোনো আইটেম মেলেনি।</div></div>' : "");
+      }
+      $("shopSearch").addEventListener("input", renderShop);
+      $("shopFilter").addEventListener("change", renderShop);
+
+      function openEditor(id){
+        editingItemId = id || null;
+        var it = id ? (DATA.shopItems[id] || {}) : {};
+        $("editorTitle").textContent = id ? ("আইটেম এডিট: " + (it.name || "")) : "নতুন আইটেম";
+        $("itName").value = it.name || "";
+        $("itType").value = it.type || "racket";
+        $("itPrice").value = it.price != null ? it.price : 1000;
+        $("itDiscount").value = it.discount != null ? it.discount : 0;
+        $("itPremium").value = it.premium === false ? "0" : "1";
+        $("itDesign").value = it.design ? "1" : "0";
+        $("itActive").value = it.active === false ? "0" : "1";
+        $("itCountry").value = it.country || "";
+        $("itPower").value = it.power != null ? it.power : 80;
+        $("itSpeed").value = it.speed != null ? it.speed : 80;
+        $("itControl").value = it.control != null ? it.control : 80;
+        $("itPattern").value = it.pattern || "solid";
+        $("itColorA").value = /^#[0-9a-fA-F]{6}$/.test(it.colorA || "") ? it.colorA : "#0e7a4f";
+        $("itColorB").value = /^#[0-9a-fA-F]{6}$/.test(it.colorB || "") ? it.colorB : "#ffd23e";
+        $("itemEditor").hidden = false;
+        $("itemEditor").scrollIntoView({ behavior:"smooth", block:"start" });
+      }
+      $("newItemBtn").addEventListener("click", function(){ openEditor(null); });
+      $("itemCancelBtn").addEventListener("click", function(){ $("itemEditor").hidden = true; editingItemId = null; });
+      $("itemSaveBtn").addEventListener("click", function(){
+        var name = $("itName").value.trim();
+        if(!name){ toast("আইটেমের নাম দিন"); return; }
+        var num = function(id, min, max, dflt){
+          var v = parseInt($(id).value, 10);
+          if(isNaN(v)) v = dflt;
+          return Math.max(min, Math.min(max, v));
+        };
+        var it = {
+          name: name,
+          type: $("itType").value,
+          price: num("itPrice", 0, 1000000, 0),
+          discount: num("itDiscount", 0, 90, 0),
+          premium: $("itPremium").value === "1",
+          design: $("itDesign").value === "1",
+          active: $("itActive").value === "1",
+          country: $("itType").value === "jersey" ? $("itCountry").value.trim() : "",
+          power: num("itPower", 0, 100, 0),
+          speed: num("itSpeed", 0, 100, 0),
+          control: num("itControl", 0, 100, 0),
+          pattern: $("itPattern").value,
+          colorA: $("itColorA").value,
+          colorB: $("itColorB").value,
+          updatedAt: Date.now(),
+          updatedBy: me.email
+        };
+        var ref = editingItemId ? db.ref("shop/items/" + editingItemId) : db.ref("shop/items").push();
+        if(!editingItemId) it.createdAt = Date.now();
+        ref.set(it).then(function(){
+          $("itemEditor").hidden = true; editingItemId = null;
+          toast("আইটেম সেভ হয়েছে — গেমের শপে এখনই দেখাবে");
+        }).catch(function(e){ toast("সেভ হয়নি: " + (e.message || e) + " — রুলস আপডেট না থাকলে নতুন রুলস Publish করুন"); });
+      });
+
+      /* ---- default catalog: 10 design rackets + 20 premium rackets, 12 country jerseys, 8 characters, 6 fields ---- */
+      function seedItem(type, name, price, discount, premium, design, country, power, speed, control, pattern, colorA, colorB){
+        return { name:name, type:type, price:price, discount:discount, premium:premium, design:design, active:true,
+          country:country || "", power:power, speed:speed, control:control, pattern:pattern, colorA:colorA, colorB:colorB };
+      }
+      var SEED = [
+        // 10 design-edition rackets
+        seedItem("racket","Dragon Flame X",4500,10,true,true,"",92,88,80,"flame","#e63946","#ffb703"),
+        seedItem("racket","Neon Cyber Pro",4200,0,true,true,"",85,95,84,"neon","#00b8d4","#2962ff"),
+        seedItem("racket","Carbon Shadow",4800,15,true,true,"",90,85,90,"carbon","#212121","#757575"),
+        seedItem("racket","Golden Tiger",3900,0,true,true,"",88,82,78,"stripes","#f59e0b","#92400e"),
+        seedItem("racket","Ocean Wave",3600,20,true,true,"",84,90,86,"wave","#0288d1","#26c6da"),
+        seedItem("racket","Royal Emerald",3700,0,true,true,"",86,84,88,"solid","#046a38","#7ac74f"),
+        seedItem("racket","Volcano Red",4600,5,true,true,"",94,80,76,"flame","#b71c1c","#ff7043"),
+        seedItem("racket","Arctic Ice",3400,0,true,true,"",80,92,90,"solid","#b2ebf2","#0288d1"),
+        seedItem("racket","Galaxy Star",5000,10,true,true,"",89,89,85,"galaxy","#1a237e","#7e57c2"),
+        seedItem("racket","Sakura Pink",3500,0,true,true,"",82,88,92,"stripes","#ec407a","#f8bbd0"),
+        // 20 premium rackets
+        seedItem("racket","Aero Smash 99",3800,0,true,false,"",93,86,79,"carbon","#37474f","#ff5722"),
+        seedItem("racket","Power Drive 7U",2600,10,true,false,"",88,78,74,"solid","#c62828","#212121"),
+        seedItem("racket","Speed King 88",2900,0,true,false,"",78,94,82,"neon","#00897b","#aeea00"),
+        seedItem("racket","Titan Force X",3400,0,true,false,"",91,80,77,"carbon","#263238","#90a4ae"),
+        seedItem("racket","Lightning Bolt Pro",3100,15,true,false,"",84,93,80,"stripes","#f9a825","#1565c0"),
+        seedItem("racket","Falcon Strike",2400,0,true,false,"",85,87,81,"wave","#5d4037","#ffb74d"),
+        seedItem("racket","Viper Venom",2700,0,true,false,"",87,85,83,"camo","#33691e","#9ccc65"),
+        seedItem("racket","Thunder ZX",3000,5,true,false,"",90,84,75,"flame","#4527a0","#ffca28"),
+        seedItem("racket","Blaze Runner",2100,0,true,false,"",83,89,79,"flame","#e65100","#ffcc80"),
+        seedItem("racket","Storm Breaker",3300,0,true,false,"",89,86,84,"wave","#01579b","#4fc3f7"),
+        seedItem("racket","Eagle Eye Pro",2500,10,true,false,"",80,83,93,"solid","#4e342e","#d7ccc8"),
+        seedItem("racket","Cobra Fang",2800,0,true,false,"",88,88,76,"camo","#1b5e20","#c0ca33"),
+        seedItem("racket","Meteor Rain",3600,0,true,false,"",92,90,78,"galaxy","#311b92","#b39ddb"),
+        seedItem("racket","Iron Wall Defense",2300,0,true,false,"",76,74,94,"carbon","#455a64","#b0bec5"),
+        seedItem("racket","Swift Feather",1900,20,true,false,"",74,95,85,"solid","#00838f","#b2ebf2"),
+        seedItem("racket","Turbo Jet 500",3200,0,true,false,"",86,92,77,"neon","#006064","#18ffff"),
+        seedItem("racket","Phantom Ghost",3500,0,true,false,"",87,91,88,"galaxy","#212121","#9e9e9e"),
+        seedItem("racket","Rhino Charge",2200,0,true,false,"",91,76,73,"solid","#6d4c41","#a1887f"),
+        seedItem("racket","Zen Master",2600,0,true,false,"",81,81,95,"wave","#00695c","#a7ffeb"),
+        seedItem("racket","Delta Wing",2000,10,true,false,"",82,87,82,"stripes","#283593","#9fa8da"),
+        // 12 premium country jerseys (stats = bonus points)
+        seedItem("jersey","Bangladesh Jersey",1200,0,true,false,"Bangladesh",10,10,10,"stripes","#006a4e","#f42a41"),
+        seedItem("jersey","Japan Jersey",1100,0,true,false,"Japan",8,12,10,"solid","#f5f5f5","#bc002d"),
+        seedItem("jersey","Argentina Jersey",1300,10,true,false,"Argentina",11,9,10,"stripes","#75aadb","#ffffff"),
+        seedItem("jersey","Brazil Jersey",1300,0,true,false,"Brazil",12,10,8,"solid","#009c3b","#ffdf00"),
+        seedItem("jersey","Indonesia Jersey",1000,0,true,false,"Indonesia",10,11,9,"solid","#d32f2f","#ffffff"),
+        seedItem("jersey","Malaysia Jersey",1000,0,true,false,"Malaysia",9,10,11,"stripes","#f9a825","#1a237e"),
+        seedItem("jersey","India Jersey",1100,0,true,false,"India",10,9,11,"stripes","#ef6c00","#2e7d32"),
+        seedItem("jersey","China Jersey",1150,0,true,false,"China",12,9,9,"solid","#c62828","#f9a825"),
+        seedItem("jersey","Denmark Jersey",1050,0,true,false,"Denmark",9,11,10,"solid","#c8102e","#ffffff"),
+        seedItem("jersey","South Korea Jersey",1050,5,true,false,"South Korea",8,12,11,"solid","#eceff1","#1565c0"),
+        seedItem("jersey","England Jersey",950,0,true,false,"England",9,9,12,"solid","#eceff1","#1a237e"),
+        seedItem("jersey","Spain Jersey",950,0,true,false,"Spain",11,10,9,"stripes","#aa151b","#f1bf00"),
+        // 8 premium characters (each with its own design colors + stats)
+        seedItem("character","রাকিব — পাওয়ার হিটার",4500,0,true,false,"",96,78,80,"stripes","#c62828","#212121"),
+        seedItem("character","তানভীর — স্পিড স্টার",4200,0,true,false,"",80,96,84,"neon","#00897b","#aeea00"),
+        seedItem("character","সাকিব — অলরাউন্ডার",6000,10,true,false,"",90,90,90,"solid","#006a4e","#f42a41"),
+        seedItem("character","নয়ন — ডিফেন্স ওয়াল",3200,0,true,false,"",78,80,95,"carbon","#37474f","#90a4ae"),
+        seedItem("character","আরিফ — স্ম্যাশ কিং",5200,0,true,false,"",95,85,79,"flame","#e65100","#ffcc80"),
+        seedItem("character","রুমানা — লেডি স্টার",4800,0,true,false,"",86,92,88,"wave","#ad1457","#f8bbd0"),
+        seedItem("character","ফারহানা — কুইক মুভার",3900,15,true,false,"",82,94,90,"solid","#6a1b9a","#ce93d8"),
+        seedItem("character","জুবায়ের — জাম্প স্ম্যাশার",5500,0,true,false,"",93,88,82,"galaxy","#1a237e","#9fa8da"),
+        // 6 premium fields
+        seedItem("field","ঢাকা ইন্ডোর স্টেডিয়াম",3000,0,true,false,"",0,0,0,"solid","#0e7a4f","#ffd23e"),
+        seedItem("field","নিয়ন নাইট এরিনা",4500,10,true,false,"",0,0,0,"neon","#10243e","#18ffff"),
+        seedItem("field","রয়েল উডেন হল",3800,0,true,false,"",0,0,0,"solid","#8d6e63","#d7ccc8"),
+        seedItem("field","সমুদ্র সৈকত কোর্ট",2600,0,true,false,"",0,0,0,"wave","#f9a825","#4fc3f7"),
+        seedItem("field","গ্রামের মাটির কোর্ট",1500,0,true,false,"",0,0,0,"solid","#a1887f","#6d4c41"),
+        seedItem("field","বাঁশ বাগান কোর্ট",2000,20,true,false,"",0,0,0,"camo","#33691e","#aed581")
+      ];
+      $("seedBtn").addEventListener("click", function(){
+        var existing = Object.keys(DATA.shopItems || {}).length;
+        var write = function(){
+          var obj = {};
+          SEED.forEach(function(it){ it.createdAt = Date.now(); it.updatedAt = Date.now(); obj[db.ref("shop/items").push().key] = it; });
+          db.ref("shop/items").update(obj).then(function(){
+            toast("ডিফল্ট ক্যাটালগ বসানো হয়েছে — " + SEED.length + "টা আইটেম যোগ হলো");
+          }).catch(function(e){ toast("বসানো যায়নি: " + (e.message || e) + " — রুলস আপডেট না থাকলে নতুন রুলস Publish করুন"); });
+        };
+        if(existing > 0){
+          showConfirm("ক্যাটালগে আইটেম আছে", "ক্যাটালগে ইতিমধ্যে " + existing + "টা আইটেম আছে। ডিফল্ট " + SEED.length + "টা আইটেম তার সাথে যোগ করবেন? (আগেরগুলো থাকবে, ডুপ্লিকেট হতে পারে)", "যোগ করুন", false, false, write);
+        } else write();
+      });
+
       /* ================= actions (event delegation) ================= */
       function grantSub(uid, days){
         var now = Date.now();
@@ -1065,6 +1489,30 @@
               .catch(function(e){ toast("করা যায়নি: " + (e.message || e)); });
           });
         }
+        else if(act === "coins" && uid){
+          $("coinUserSelect").value = uid;
+          $("coinPanel").scrollIntoView({ behavior:"smooth", block:"start" });
+          setTimeout(function(){ $("coinAmount").focus(); }, 350);
+        }
+        else if(act === "edititem"){
+          openEditor(btn.getAttribute("data-item"));
+        }
+        else if(act === "toggleitem"){
+          var iid = btn.getAttribute("data-item");
+          var it2 = DATA.shopItems[iid] || {};
+          db.ref("shop/items/" + iid + "/active").set(it2.active === false ? true : false)
+            .then(function(){ toast(it2.active === false ? "আইটেম চালু করা হয়েছে" : "আইটেম বন্ধ রাখা হয়েছে — গেমের শপে আর দেখাবে না"); })
+            .catch(function(e){ toast("করা যায়নি: " + (e.message || e)); });
+        }
+        else if(act === "delitem"){
+          var did = btn.getAttribute("data-item");
+          var dit = DATA.shopItems[did] || {};
+          showConfirm("আইটেম মুছুন", "“" + (dit.name || "আইটেম") + "” শপ থেকে পুরোপুরি মুছে যাবে। যারা ইতিমধ্যে কিনেছে তাদের কেনা তালিকায় এটা থেকে যাবে, কিন্তু নতুন করে আর কেউ কিনতে পারবে না। সত্যিই মুছবেন?", "মুছে দিন", true, false, function(){
+            db.ref("shop/items/" + did).remove()
+              .then(function(){ toast("আইটেম মোছা হয়েছে"); })
+              .catch(function(e){ toast("করা যায়নি: " + (e.message || e)); });
+          });
+        }
       });
 
       /* ================= tabs ================= */
@@ -1109,6 +1557,14 @@
               "profile": {
                 ".write": "auth != null && auth.uid == $uid"
               },
+              "coins": {
+                ".read": "auth != null && auth.uid == $uid",
+                ".write": "auth != null && (auth.token.email == 'mamungamingbdteam@gmail.com' || root.child('admins').child(auth.uid).val() == true || (auth.uid == $uid && newData.isNumber() && newData.val() >= 0 && (!data.exists() || newData.val() <= data.val())))"
+              },
+              "purchases": {
+                ".read": "auth != null && auth.uid == $uid",
+                ".write": "auth != null && auth.uid == $uid"
+              },
               "subscription": {
                 ".read": "auth != null && auth.uid == $uid",
                 ".write": "auth != null && (auth.token.email == 'mamungamingbdteam@gmail.com' || root.child('admins').child(auth.uid).val() == true)"
@@ -1147,6 +1603,18 @@
           "rooms": {
             ".read": "auth != null",
             ".write": "auth != null"
+          },
+          "shop": {
+            ".read": "auth != null",
+            ".write": "auth != null && (auth.token.email == 'mamungamingbdteam@gmail.com' || root.child('admins').child(auth.uid).val() == true)"
+          },
+          "coinLog": {
+            ".read": "auth != null && (auth.token.email == 'mamungamingbdteam@gmail.com' || root.child('admins').child(auth.uid).val() == true)",
+            ".write": "auth != null && (auth.token.email == 'mamungamingbdteam@gmail.com' || root.child('admins').child(auth.uid).val() == true)"
+          },
+          "announcements": {
+            ".read": "auth != null",
+            ".write": "auth != null && (auth.token.email == 'mamungamingbdteam@gmail.com' || root.child('admins').child(auth.uid).val() == true)"
           }
         }
       };
